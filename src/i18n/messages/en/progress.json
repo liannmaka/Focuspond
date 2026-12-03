@@ -21,5 +21,26 @@
     "hint": "One line is plenty. It saves when you click away.",
     "placeholder": "Something that went well, or something you noticed…",
     "saved": "Saved"
+  },
+  "data": {
+    "heading": "Your data",
+    "body": "FocusPond keeps everything in this browser, and nowhere else. Download a copy to keep it safe, to move it to another computer, or before you clear your browsing data.",
+    "export": "Download my data",
+    "import": "Restore from a file",
+    "exported": "{count, plural, =1 {# item saved} other {# items saved}} to your downloads.",
+    "exportFailed": "That did not save. Try again in a moment.",
+    "imported": "{count, plural, =1 {# item restored} other {# items restored}}.",
+    "importFailed": "That did not restore. Nothing was changed.",
+    "rejected": {
+      "unreadable": "That file is not readable. Pick the .json file FocusPond saved.",
+      "foreign": "That is not a FocusPond backup.",
+      "newer": "That backup came from a newer version of FocusPond than this one."
+    },
+    "confirm": {
+      "title": "Replace everything on this device?",
+      "body": "Your current tasks, check-ins, sessions and notes are removed and the {count} in this file take their place. This cannot be undone, so download a copy first if you want one.",
+      "confirm": "Replace",
+      "cancel": "Cancel"
+    }
   }
 }

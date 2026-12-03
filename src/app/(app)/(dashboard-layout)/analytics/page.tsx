@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Flame, Timer } from "lucide-react";
 
 import PageHeader from "@/features/tasks/components/PageHeader";
+import DataBackup from "@/features/progress/components/DataBackup";
 import ReflectionField from "@/features/progress/components/ReflectionField";
 import { useProgress } from "@/features/progress/hooks/useProgress";
 
@@ -104,8 +105,10 @@ export default function ProgressPage() {
         />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 space-y-4">
         <ReflectionField />
+        {/* Housekeeping, below the day's work rather than beside it. */}
+        <DataBackup />
       </div>
     </div>
   );

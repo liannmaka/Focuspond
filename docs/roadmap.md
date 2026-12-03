@@ -8,12 +8,11 @@ day's-end note. 417 tests.
 
 **What is actually left**
 
-|                       |                                                                                                                                                               |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Needs a device        | The phone test below. Install, airplane mode, run the loop. Needs HTTPS: a Vercel preview or a tunnel, because a service worker refuses `http://192.168.x.x`. |
-| Needs a person        | Four nav translations want a fluent speaker (see below).                                                                                                      |
-| Optional, recommended | Local export/import JSON (M7, ~3 hrs). The honest answer to "what if I clear my browser?"                                                                     |
-| Post-MVP              | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                       |
+|                |                                                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Needs a device | The phone test below. Install, airplane mode, run the loop. Needs HTTPS: a Vercel preview or a tunnel, because a service worker refuses `http://192.168.x.x`. |
+| Needs a person | Four nav translations want a fluent speaker (see below).                                                                                                      |
+| Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                       |
 
 **If you are picking this up on another machine:** your tasks, moods, sessions
 and reflections do **not** travel — they are in IndexedDB on the device that
@@ -534,10 +533,14 @@ frog, and accepts a reflection note that survives reload.
   missing from the device most likely to lose one. There is a test that walks
   the pill's ancestors and fails if any of them is hidden.
 
-- `TopBar.tsx` — **delete the Bell and the Search box.** Neither is promised
-  anywhere, and dead controls are the fastest way to lose a stranger's trust.
-- `Sidebar.tsx` — the two bottom `IconButton`s (Sun, Settings) have no `onClick`.
-  Give them destinations or remove them.
+- ~~`TopBar.tsx` — the Bell and the Search box~~ — ✅ **done.** Commented out
+  rather than deleted, each tagged with the milestone that brings it back (the
+  search returns as a ⌘K palette). Dead controls are the fastest way to lose a
+  stranger's trust; a tagged comment is how they come back without rotting.
+- ~~`Sidebar.tsx` — the two bottom `IconButton`s~~ — ✅ **done.** Settings has
+  no surface in the MVP and no milestone owns one; Profile returns with auth in
+  M8. Both commented out with that reasoning in place. Theme and language, the
+  two preferences that do exist, are the controls directly above them.
 - ~~First run~~ — ✅ **done, and neither of the options here was the fix.**
   Seeding example tasks starts the relationship with a chore and a small lie;
   an inline hint on `/home/all` explains a screen that cannot teach anyway. The
@@ -580,10 +583,24 @@ frog, and accepts a reflection note that survives reload.
   own before, which is how they came to disagree about what the app even
   contains.
 
-- **Recommended (+3 hrs): local export/import JSON.** "Download my data" /
-  "Restore from file". It answers _"what if I clear my browser?"_ with no server
-  and no dishonesty, and it is what makes deferring accounts read as deliberate
-  rather than unfinished.
+- ~~**Local export/import JSON**~~ — ✅ **done.** "Download my data" and
+  "Restore from a file", at the foot of Progress. It answers "what if I clear
+  my browser?" with no server and no dishonesty, and it is what makes deferring
+  accounts read as deliberate rather than unfinished. It is also the only
+  backup that exists: browsers evict IndexedDB on their own (Safari after about
+  a week unvisited), so until now a streak could be deleted by the browser with
+  no recourse.
+
+  **Import replaces, it does not merge**, and cannot do otherwise: ids are
+  Dexie auto-increment, so two devices both hold a task `1` that are different
+  tasks — the same defect features/sync.md records about `client_id`. Merging
+  needs stable ids, which is a schema change and the first real step into M9.
+
+  The trap worth knowing: `JSON.stringify` turns every `Date` into a string,
+  and a restored task whose `plannedFor` is a string breaks **silently** —
+  comparisons stop matching, so the streak reads zero and carried-over labels
+  vanish with nothing thrown. `parseBackup` revives them by an explicit field
+  list per table.
 
 - ~~PWA install~~ — ✅ **the two things that would have spoiled the phone
   test.** `start_url` was `/`, so tapping the home-screen icon opened the
