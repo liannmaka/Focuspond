@@ -110,9 +110,13 @@ rest of the gate CI runs.
 > sessions and reflections live in IndexedDB **in the browser that created
 > them**. They do not follow you to another machine, another browser, or a
 > private window, and clearing site data clears them. A fresh laptop opens an
-> empty app that works perfectly — that is expected, not a bug. See
-> [docs/features/sync.md](docs/features/sync.md) for why, and what would have
-> to be true before sync is built.
+> empty app that works perfectly — that is expected, not a bug.
+>
+> To move your data yourself: **Progress → Your data → Download my data**, then
+> restore the file on the other machine. It replaces rather than merges, so
+> whatever was there is lost. See
+> [docs/features/sync.md](docs/features/sync.md) for why there is no sync, and
+> what would have to be true before there is.
 
 > **Testing the PWA.** The service worker is disabled in development
 > (`next.config.ts`), so offline behaviour needs `pnpm build && pnpm start`. On
@@ -138,13 +142,14 @@ rest of the gate CI runs.
 
 ## 🧭 Where things are written down
 
-| Document                                         | What it answers                                                                                                 |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------- |
-| [docs/roadmap.md](docs/roadmap.md)               | **The plan of record.** What is built, what is deliberately cut, and what is left. Read the status block first. |
-| [CLAUDE.md](CLAUDE.md)                           | Conventions and gotchas for anyone — human or agent — writing code here.                                        |
-| [docs/features/focus.md](docs/features/focus.md) | The session clock, breaks, and the shared tick. Read before touching the timer.                                 |
-| [docs/features/i18n.md](docs/features/i18n.md)   | Six locales, how to add copy or a namespace.                                                                    |
-| [docs/features/sync.md](docs/features/sync.md)   | Why there is no sync yet, and what has to be true first.                                                        |
+| Document                                             | What it answers                                                                                                 |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [docs/roadmap.md](docs/roadmap.md)                   | **The plan of record.** What is built, what is deliberately cut, and what is left. Read the status block first. |
+| [CLAUDE.md](CLAUDE.md)                               | Conventions and gotchas for anyone — human or agent — writing code here.                                        |
+| [docs/features/focus.md](docs/features/focus.md)     | The session clock, breaks, and the shared tick. Read before touching the timer.                                 |
+| [docs/features/capture.md](docs/features/capture.md) | The two ways tasks get in — paste a list, and a URL that adds one — with the set-up recipes.                    |
+| [docs/features/i18n.md](docs/features/i18n.md)       | Six locales, how to add copy or a namespace.                                                                    |
+| [docs/features/sync.md](docs/features/sync.md)       | Why there is no sync yet, and what has to be true first.                                                        |
 
 ---
 

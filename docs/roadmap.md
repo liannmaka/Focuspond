@@ -1,31 +1,51 @@
 # FocusPond roadmap — MVP and beyond
 
-Status: **M0 – M6 complete**, plus most of M7 (`cdcc331`).
+Status: **the MVP is code-complete** (`ce6153e`). 474 tests.
 
-The whole MVP loop works: check in → the frog is chosen with your energy in mind
-→ a focus session that survives a reload → a mindful break → a streak and a
-day's-end note. 417 tests.
+The whole loop works: check in → the frog is chosen with your energy in mind →
+a focus session that survives a reload → a mindful break → a streak and a
+day's-end note. Tasks get in by typing, by pasting a list, or from a URL, and
+your data can be exported and restored as a file.
 
 **What is actually left**
 
-|                |                                                                                                                                                               |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Needs a device | The phone test below. Install, airplane mode, run the loop. Needs HTTPS: a Vercel preview or a tunnel, because a service worker refuses `http://192.168.x.x`. |
-| Needs a person | Four nav translations want a fluent speaker (see below).                                                                                                      |
-| Before posting | Analytics, so a launch teaches you something. See M7.                                                                                                         |
-| Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                       |
+|                |                                                                                                                                                                                                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| To deploy      | **Merge `chore/design` into `development`.** The branch is 31 commits ahead, `development` is what Vercel builds, and until that merge the live site is the old marketing-only build where `/home/today` 404s. Check the Supabase env vars exist in the Vercel project first: `src/lib/env.ts` fails fast, so a missing one is a red build. |
+| Needs a device | The phone test in M7. Install, airplane mode, run the loop. Needs HTTPS — a service worker refuses `http://192.168.x.x`, so use the deployed URL, not your LAN address.                                                                                                                                                                     |
+| Needs a person | Four nav labels, plus the hero and features copy in five locales, want a fluent speaker (see below).                                                                                                                                                                                                                                        |
+| Before posting | Analytics, so a launch teaches you something. See M7 for the position, which is not the obvious one.                                                                                                                                                                                                                                        |
+| Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                                                                                                                                                                                                     |
 
-**If you are picking this up on another machine:** your tasks, moods, sessions
-and reflections do **not** travel — they are in IndexedDB on the device that
-made them (see [features/sync.md](features/sync.md)). A fresh laptop opens an
-empty, working app. Copy `.env.example` to `.env.local` before `pnpm build`;
-placeholder values are enough unless you are touching the waitlist or contact
-forms.
+**If you are picking this up on another machine:**
 
-> **Translations needing a native check.** The "Upcoming" rename (`3fa1c18`) was
-> written without a fluent speaker: `pcm` "Dey Come", `ig` "Na-abịa",
-> `yo` "Tí ń bọ̀", `ha` "Mai zuwa". French "À venir" is sound. One nav label
-> each, in `src/i18n/messages/<locale>/nav.json` → `tabs.week`.
+1. `pnpm install` — the lockfile has moved.
+2. `cp .env.example .env.local` — the placeholders are enough unless you are
+   working on the waitlist or contact form.
+3. `pnpm test` to confirm the environment is sane. CI runs under
+   `TZ=Europe/London`, so a date test can fail there and pass here.
+
+**Your data does not travel.** Tasks, moods, sessions and reflections are in
+IndexedDB on the device that made them, so a fresh laptop opens an empty,
+working app — that is expected (see [features/sync.md](features/sync.md)). If
+you want your own data there, Progress → **Your data** → _Download my data_ on
+the old machine, move the file yourself, and restore it on the new one. It
+replaces rather than merges, so whatever is on the second machine is lost.
+
+> **Translations needing a native check.** Two sets now.
+>
+> The "Upcoming" rename (`3fa1c18`) was written without a fluent speaker:
+> `pcm` "Dey Come", `ig` "Na-abịa", `yo` "Tí ń bọ̀", `ha` "Mai zuwa". French
+> "À venir" is sound. One nav label each, in
+> `src/i18n/messages/<locale>/nav.json` → `tabs.week`.
+>
+> And the repositioned hero: `marketing.hero.title`, `hero.subtitle`,
+> `features.title` and `features.subtitle` were **deleted** from all five
+> non-English locales, because they still translated the old eight-feature
+> pitch and would have gone on selling it everywhere but English. Those four
+> keys now fall back to English, so a French visitor reads an English hero
+> above translated copy. Right message, wrong language — better than the
+> reverse, and it needs a speaker rather than code.
 
 This is the plan of record. It supersedes any earlier milestone numbering.
 

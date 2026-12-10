@@ -140,5 +140,7 @@ extending a feature:
   break that follows it, and the shared tick. **Read before touching
   `features/pomodoro/`**: remaining time is derived from a stored date, a break
   is not a row, and the clock has reported more time than was left three times.
-- [`docs/features/sync.md`](docs/features/sync.md) — why there's no backend sync or
-  auth yet, what the `synced` flags are for, and the prerequisites before building it.
+- [`docs/features/sync.md`](docs/features/sync.md) — why there's no backend sync
+  or auth yet, what the `synced` flags are for, the prerequisites before
+  building it, and **export/import**: the file that moves data between devices
+  today, which replaces rather than merges and why it cannot do otherwise.

@@ -19,6 +19,40 @@ The code is pushed; the data is not, and will not be until M8 and M9. If you
 want your own tasks on both machines before then, the export/import feature in
 M7 is the honest answer, and it is still unbuilt.
 
+## Moving data yourself, today
+
+Until M9 there is one way to get data from one device to another, and it is a
+file: **Progress → Your data → Download my data**, then _Restore from a file_
+on the other machine. `src/lib/db/backup.ts`.
+
+It is also the only backup that exists. Browsers evict IndexedDB on their own —
+Safari after about a week of not visiting, Chrome under storage pressure — so
+before this, a streak could be deleted by the browser with no recourse.
+
+Three things about it that are decisions, not details:
+
+**It replaces; it does not merge.** Merging would have to answer "is this task
+the same as that one?" across two devices, and it cannot: ids are Dexie
+auto-increment, so both laptops hold a task `1` that are different tasks. That
+is the same defect described above about `client_id`. Merging needs stable ids
+on every row, which is a schema change and the first real step into M9 rather
+than a backup button.
+
+**Dates do not survive JSON, and fail silently when they don't.**
+`JSON.stringify` turns every `Date` into a string, and a restored task whose
+`plannedFor` is `"2026-12-03T…"` throws nothing — comparisons simply stop
+matching, so the streak reads zero and carried-over labels vanish.
+`parseBackup` revives them from an explicit field list per table; sniffing by
+regex would also convert a note that happens to look like a timestamp.
+
+**A newer file is refused, an older one is accepted.** A backup from a later
+version could hold fields this build has never heard of, and half-importing
+those is worse than refusing. Refusing someone their own older backup, to avoid
+a hypothetical, is the wrong trade.
+
+The transport is yours: email, a cloud folder, a USB stick. The app has no
+network, so it has no opinion about how the file gets there.
+
 ## Why there's no sync yet
 
 Mood sync existed once and genuinely worked. `src/features/mood/lib/moodSync.ts`
