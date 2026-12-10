@@ -29,9 +29,10 @@ pnpm format         # prettier --write
 
 ## Structure
 
-- `src/app/` — App Router with route groups: **`(marketing)`** (landing, pricing,
-  contact, waitlist), **`(app)`** (authenticated product: mood, home/tasks, timer,
-  analytics), **`(auth)`** (login/signup). `_components/` folders are route-local.
+- `src/app/` — App Router with route groups: **`(marketing)`** (landing, contact,
+  waitlist), **`(app)`** (the product: mood, home/tasks, timer, analytics),
+  **`(auth)`** (login/signup). `_components/` folders are route-local.
+  `/pricing` was removed, not stubbed — see the Out table in the roadmap.
 - `src/features/{mood,tasks,pomodoro,progress,theme,i18n}/` — feature modules
   (components, hooks, lib, store, constants, types).
 - `src/components/ui/` — shared design-system primitives (Button, Card, Badge…).
@@ -132,6 +133,9 @@ extending a feature:
 
 - [`docs/features/i18n.md`](docs/features/i18n.md) — multi-language "Vibe Switcher"
   (6 locales, next-intl, cookie-based, English fallback).
+- [`docs/features/capture.md`](docs/features/capture.md) — the two ways tasks
+  get in (paste a list, and a URL that adds one), and why the quick-add URL
+  must strip its own parameter synchronously.
 - [`docs/features/focus.md`](docs/features/focus.md) — the session clock, the
   break that follows it, and the shared tick. **Read before touching
   `features/pomodoro/`**: remaining time is derived from a stored date, a break

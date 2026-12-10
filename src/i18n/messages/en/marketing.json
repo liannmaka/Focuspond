@@ -6,15 +6,14 @@
     "faqs": "FAQs"
   },
   "footer": {
-    "pricing": "Pricing",
     "contact": "Contact Us",
     "waitlist": "Get notified",
     "getStarted": "Get Started",
     "copyright": "© {year} Focuspond - All rights reserved."
   },
   "hero": {
-    "title": "Crush your goals, not your energy.",
-    "subtitle": "Stay focused, take mindful breaks, and end your day with clarity."
+    "title": "One task a day, chosen for the energy you have.",
+    "subtitle": "Check in with how you feel, and FocusPond picks the one task worth doing today. Work it in quiet 25-minute blocks, rest between them, and finish knowing what you did."
   },
   "benefits": {
     "sectionTitle": "A calmer way to focus, work and grow.",
@@ -43,8 +42,8 @@
   },
   "features": {
     "badge": "Features",
-    "title": "Gentle tools to support your focus",
-    "subtitle": "Each feature is designed to help you plan, work, and reflect with intention, without the noise or burnout.",
+    "title": "What holds the one task up",
+    "subtitle": "Everything here exists to protect a single decision: what is worth your attention today, given how today actually feels.",
     "items": {
       "daily-planner": {
         "title": "Daily Planner",

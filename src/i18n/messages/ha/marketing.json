@@ -6,14 +6,9 @@
     "faqs": "Tambayoyi"
   },
   "footer": {
-    "pricing": "Farashi",
     "contact": "Tuntuɓe Mu",
     "getStarted": "Fara",
     "copyright": "© {year} Focuspond - An kiyaye dukkan haƙƙoƙi."
-  },
-  "hero": {
-    "title": "Cimma burin ka, ba ƙarfin ka ba.",
-    "subtitle": "Ka mai da hankali, ka huta cikin natsuwa, ka kuma kammala ranar ka da fahimta."
   },
   "benefits": {
     "sectionTitle": "Hanya mafi natsuwa ta mai da hankali, yin aiki da girma.",
@@ -34,8 +29,6 @@
   },
   "features": {
     "badge": "Fasaloli",
-    "title": "Kayan aiki masu sauƙi don tallafawa maida hankalin ka",
-    "subtitle": "An ƙera kowane fasali don taimaka maka ka tsara, ka yi aiki, ka kuma yi tunani da manufa, ba tare da hayaniya ko gajiya ba.",
     "items": {
       "daily-planner": {
         "title": "Mai Tsara Kullum"

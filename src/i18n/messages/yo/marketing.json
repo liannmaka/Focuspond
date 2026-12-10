@@ -6,14 +6,9 @@
     "faqs": "Àwọn Ìbéèrè"
   },
   "footer": {
-    "pricing": "Iye owó",
     "contact": "Kàn sí Wa",
     "getStarted": "Bẹ̀rẹ̀",
     "copyright": "© {year} Focuspond - Gbogbo ẹ̀tọ́ ni a dáàbò bò."
-  },
-  "hero": {
-    "title": "Ṣàṣeyọrí àwọn àfojúsùn rẹ, kì í ṣe agbára rẹ.",
-    "subtitle": "Dojúkọ ọ̀rọ̀, sinmi pẹ̀lú ìmọ̀, kí o sì fi ìmọ́lẹ̀ orí parí ọjọ́ rẹ."
   },
   "benefits": {
     "sectionTitle": "Ọ̀nà tí ó rọ̀ láti dojúkọ, ṣiṣẹ́ àti dàgbà.",
@@ -34,8 +29,6 @@
   },
   "features": {
     "badge": "Àwọn Ẹ̀yà",
-    "title": "Àwọn irinṣẹ́ tó rọ̀ láti ṣe àtìlẹ́yìn fún ìdojúkọ rẹ",
-    "subtitle": "A ṣe ẹ̀yà kọ̀ọ̀kan láti ràn ọ́ lọ́wọ́ láti gbé ètò kalẹ̀, ṣiṣẹ́, kí o sì ronú pẹ̀lú ète, láìsí ariwo tàbí àárẹ̀.",
     "items": {
       "daily-planner": {
         "title": "Aṣètò Ojoojúmọ́"

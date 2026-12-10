@@ -6,14 +6,9 @@
     "faqs": "FAQ"
   },
   "footer": {
-    "pricing": "Tarifs",
     "contact": "Nous contacter",
     "getStarted": "Commencer",
     "copyright": "© {year} Focuspond - Tous droits réservés."
-  },
-  "hero": {
-    "title": "Atteignez vos objectifs, sans épuiser votre énergie.",
-    "subtitle": "Restez concentré, prenez des pauses conscientes et terminez votre journée avec clarté."
   },
   "benefits": {
     "sectionTitle": "Une façon plus sereine de se concentrer, travailler et progresser.",
@@ -42,8 +37,6 @@
   },
   "features": {
     "badge": "Fonctionnalités",
-    "title": "Des outils tout en douceur pour soutenir votre concentration",
-    "subtitle": "Chaque fonctionnalité est conçue pour vous aider à planifier, travailler et réfléchir avec intention, sans bruit ni épuisement.",
     "items": {
       "daily-planner": {
         "title": "Agenda quotidien",

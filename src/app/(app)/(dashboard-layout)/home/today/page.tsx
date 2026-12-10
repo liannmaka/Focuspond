@@ -7,6 +7,7 @@ import { TaskAccordion } from "@/features/tasks/components/TaskAccordion";
 import FrogOfTheDay from "@/features/tasks/components/FrogOfTheDay";
 import FrogPicker from "@/features/tasks/components/FrogPicker";
 import PageHeader from "@/features/tasks/components/PageHeader";
+import { useQuickAdd } from "@/features/tasks/hooks/useQuickAdd";
 import { useTodayEnergy } from "@/features/mood/hooks/useMood";
 import { useRunningSession } from "@/features/pomodoro/hooks/useRunningSession";
 import {
@@ -21,6 +22,8 @@ import type { Frog } from "@/features/tasks/types/task";
 
 export default function TodayPage() {
   const t = useTranslations("tasks.page");
+  // /home/today?add=… captures one task from outside the app.
+  useQuickAdd("today");
   const router = useRouter();
   const [picking, setPicking] = useState(false);
 

@@ -6,14 +6,9 @@
     "faqs": "Ajụjụ"
   },
   "footer": {
-    "pricing": "Ọnụahịa",
     "contact": "Kpọtụrụ Anyị",
     "getStarted": "Bido",
     "copyright": "© {year} Focuspond - Ekpuchiri ikike niile."
-  },
-  "hero": {
-    "title": "Merie ihe mgbaru ọsọ gị, ọ bụghị ike gị.",
-    "subtitle": "Lekwasị anya, zuru ike nwayọọ, ma jiri nghọta mechie ụbọchị gị."
   },
   "benefits": {
     "sectionTitle": "Ụzọ dị jụụ isi lekwasị anya, rụọ ọrụ ma too.",
@@ -34,8 +29,6 @@
   },
   "features": {
     "badge": "Njirimara",
-    "title": "Ngwaọrụ dị nwayọọ iji kwado nlekwasị anya gị",
-    "subtitle": "Emere njirimara ọ bụla iji nyere gị aka ịhazi, rụọ ọrụ, ma tụgharịa uche na ebumnuche, na-enweghị mkpọtụ maọbụ ike ọgwụgwụ.",
     "items": {
       "daily-planner": {
         "title": "Onye Nhazi Kwa Ụbọchị"

@@ -318,6 +318,27 @@ export const taskDB = {
   },
 
   /**
+   * Several tasks at once, in one transaction — a pasted list.
+   *
+   * One write rather than a loop of them: a loop that fails on the fourth row
+   * leaves three tasks on the board and reports a failure, which is the worst
+   * of both answers. This way a paste either lands or it does not, and the
+   * reader sees one message about it.
+   *
+   * Order is preserved, so the list reads as it was written.
+   */
+  async addMany(inputs: readonly NewTaskInput[]): Promise<number[]> {
+    if (inputs.length === 0) return [];
+
+    return await db.transaction("rw", db.tasks, async () => {
+      const ids: number[] = [];
+      for (const input of inputs) ids.push(await taskDB.add(input));
+
+      return ids;
+    });
+  },
+
+  /**
    * Open tasks in one view, carried-over first.
    *
    * Filtered in memory rather than queried by range because `plannedFor` is

@@ -11,7 +11,6 @@ export const navLinks: NavLink[] = [
 
 // Labels live in `marketing.footer.<key>` in the message catalogs.
 export const footerNavLinks: FooterNavLinks[] = [
-  { href: "/pricing", key: "pricing" },
   { href: "/contact", key: "contact" },
   // The notify-me list. Reachable from the site at last: it was indexable
   // but unlinked, which is how its copy drifted out of date unnoticed.

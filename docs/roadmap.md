@@ -12,6 +12,7 @@ day's-end note. 417 tests.
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Needs a device | The phone test below. Install, airplane mode, run the loop. Needs HTTPS: a Vercel preview or a tunnel, because a service worker refuses `http://192.168.x.x`. |
 | Needs a person | Four nav translations want a fluent speaker (see below).                                                                                                      |
+| Before posting | Analytics, so a launch teaches you something. See M7.                                                                                                         |
 | Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                       |
 
 **If you are picking this up on another machine:** your tasks, moods, sessions
@@ -84,17 +85,17 @@ worth more then — an account containing one mood row is not worth creating.
 
 ### Out
 
-| Capability                                   | Disposition                                                                                                                                                                                                                                                                          |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Analytics dashboard**                      | **Killed.** Nothing ever promised "analytics" — the promise was _"see your streaks and completed Frogs."_ `/analytics` becomes the Progress page. Saves ~20 hrs.                                                                                                                     |
-| **Cross-device sync**                        | M9, post-MVP. Needs tombstones + conflict resolution (~14 hrs on top of auth). Requires a two-string copy edit — see below.                                                                                                                                                          |
-| **Quick Notes** (own surface)                | Downscoped to a note field on a task.                                                                                                                                                                                                                                                |
-| **End-of-Day Reflection** (ritual flow)      | Downscoped to one field on the Progress page.                                                                                                                                                                                                                                        |
-| **Mini-Frogs**                               | **Cut.** Copy rewritten in en/pcm/fr — the term was used twice and defined nowhere, for behaviour the app already does silently.                                                                                                                                                     |
-| Auto-rollover                                | **Now M2.5 — this entry was wrong.** It claimed the promise was already met because `TaskGroup` has no date, so nothing rolls _off_ "today". True only in the degenerate sense that nothing ever moves: a task filed under Today in March is still under Today in October. See M2.5. |
-| Search box, Bell icon in `TopBar`            | **Delete.** Never promised anywhere, and they are dead controls.                                                                                                                                                                                                                     |
-| Pricing / billing                            | Stub stays a stub. The FAQ says "completely free while we're in our early stage". Nothing is owed.                                                                                                                                                                                   |
-| Collaboration, teams, sharing, notifications | Never promised anywhere. Never build.                                                                                                                                                                                                                                                |
+| Capability                                   | Disposition                                                                                                                                                                                                                                                                                                            |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Analytics dashboard**                      | **Killed.** Nothing ever promised "analytics" — the promise was _"see your streaks and completed Frogs."_ `/analytics` becomes the Progress page. Saves ~20 hrs.                                                                                                                                                       |
+| **Cross-device sync**                        | M9, post-MVP. Needs tombstones + conflict resolution (~14 hrs on top of auth). Requires a two-string copy edit — see below.                                                                                                                                                                                            |
+| **Quick Notes** (own surface)                | Downscoped to a note field on a task.                                                                                                                                                                                                                                                                                  |
+| **End-of-Day Reflection** (ritual flow)      | Downscoped to one field on the Progress page.                                                                                                                                                                                                                                                                          |
+| **Mini-Frogs**                               | **Cut.** Copy rewritten in en/pcm/fr — the term was used twice and defined nowhere, for behaviour the app already does silently.                                                                                                                                                                                       |
+| Auto-rollover                                | **Now M2.5 — this entry was wrong.** It claimed the promise was already met because `TaskGroup` has no date, so nothing rolls _off_ "today". True only in the degenerate sense that nothing ever moves: a task filed under Today in March is still under Today in October. See M2.5.                                   |
+| Search box, Bell icon in `TopBar`            | **Delete.** Never promised anywhere, and they are dead controls.                                                                                                                                                                                                                                                       |
+| Pricing / billing                            | **Removed**, not stubbed. The page said "coming soon 💫" on a site that says free, and it was linked from the footer — an unlinked stub is also how /waitlist drifted out of date unnoticed. The FAQ already says "completely free while we are in our early stage"; nothing is owed and nothing now claims otherwise. |
+| Collaboration, teams, sharing, notifications | Never promised anywhere. Never build.                                                                                                                                                                                                                                                                                  |
 
 ### Standing decisions
 
@@ -611,6 +612,36 @@ frog, and accepts a reflection note that survives reload.
 
   **Still needs HTTPS to test.** Service workers refuse `http://192.168.x.x`,
   so a LAN address will not install — use a Vercel preview or a tunnel.
+
+- **Analytics — before you tell anyone, not before you deploy.** Nothing
+  currently reports whether a single person used this. Posting a link and
+  learning nothing from it wastes the one thing a launch gives you: strangers
+  behaving honestly.
+
+  **The questions worth answering**, in the order they would change what gets
+  built next:
+
+  1. Does anyone check in a second time? A one-visit app is a demo; a second
+     check-in is the first evidence the loop works.
+  2. Do they get as far as starting a session? That is the gap between looking
+     nice and being used.
+  3. Where do they stop — the landing page, the mood screen, or an empty Today
+     with no way to think of a task?
+
+  **What to use.** A page-level tool (Vercel Analytics, Plausible, Umami) is
+  one line and answers question 3. Questions 1 and 2 are _events_, and the
+  honest version of those is awkward here: the data that would answer them is
+  already on the device, in IndexedDB, and sending it anywhere crosses the line
+  this app has held since M0 — local-first, nothing leaves, no account.
+
+  So the position to take deliberately: **page views off the device, behaviour
+  on it.** The Progress page already computes streaks and blocks from stored
+  rows; a reader can be shown their own numbers and asked to share them, which
+  is a different and more honest thing than collecting them.
+
+  Not Google Analytics out of habit. On a product whose pitch is calm and whose
+  architecture is "your data stays here", the tracker is the part a sceptical
+  reader checks first.
 
 **Done:** on a phone that has never opened it — install to home screen, enable
 airplane mode, check in, pick a frog, run a session, take a break, see the streak.

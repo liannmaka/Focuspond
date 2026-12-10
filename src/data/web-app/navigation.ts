@@ -32,7 +32,13 @@ export const tabs = [
  * the same item from the same rule.
  */
 export const sections = [
-  { href: "/home/all", key: "tasks", section: "home", icon: House },
+  /*
+    Today, not /home/all. The all-lists page is the todo-app face of this
+    product — three collapsed lists and no frog — and it was the default
+    destination, so the first thing anyone saw was the generic one. Today
+    leads with the frog card, which is the opinion the app is for.
+  */
+  { href: "/home/today", key: "tasks", section: "home", icon: House },
   { href: "/home/timer/free", key: "focus", section: "focus", icon: Timer },
   {
     href: "/analytics",

@@ -27,7 +27,7 @@ describe("BottomNav", () => {
   it("reaches every section of the app", () => {
     renderWithIntl(<BottomNav />);
 
-    expect(item("Tasks")).toHaveAttribute("href", "/home/all");
+    expect(item("Tasks")).toHaveAttribute("href", "/home/today");
     expect(item("Focus")).toHaveAttribute("href", "/home/timer/free");
     expect(item("Progress")).toHaveAttribute("href", "/analytics");
     expect(item("Mood")).toHaveAttribute("href", "/mood");

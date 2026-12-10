@@ -1,6 +1,13 @@
 "use client";
 
-import { Plus, ChevronRight, Check, Play, Timer } from "lucide-react";
+import {
+  Plus,
+  ChevronRight,
+  Check,
+  ClipboardList,
+  Play,
+  Timer,
+} from "lucide-react";
 import { useId, useState } from "react";
 import Link from "next/link";
 import { useTranslations, useFormatter } from "next-intl";
@@ -9,6 +16,7 @@ import { useTranslations, useFormatter } from "next-intl";
 import Checkbox from "@/components/ui/Checkbox";
 import Button from "@/components/ui/Button";
 import TaskComposer from "./TaskComposer";
+import TaskPaste from "./TaskPaste";
 import TaskRowMenu from "./TaskRowMenu";
 import { useRunningSession } from "@/features/pomodoro/hooks/useRunningSession";
 import { carriedLabel } from "../lib/planning";
@@ -107,6 +115,7 @@ export function TaskAccordion({
   const session = useRunningSession();
   const [isOpen, setIsOpen] = useState(defaultOpen);
   const [isAdding, setIsAdding] = useState(false);
+  const [isPasting, setIsPasting] = useState(false);
   const [editingId, setEditingId] = useState<number | undefined>(undefined);
   const [showDone, setShowDone] = useState(false);
   const panelId = useId();
@@ -147,7 +156,15 @@ export function TaskAccordion({
   /** Adding into a collapsed group would write into something unseen. */
   function startAdding() {
     setIsOpen(true);
+    setIsPasting(false);
     setIsAdding(true);
+  }
+
+  /** Pasting and the composer share the same slot, so only one is ever open. */
+  function startPasting() {
+    setIsOpen(true);
+    setIsAdding(false);
+    setIsPasting(true);
   }
 
   return (
@@ -184,8 +201,24 @@ export function TaskAccordion({
           <Button
             variant="ghost"
             size="xs"
-            onClick={startAdding}
+            onClick={startPasting}
             className="ml-auto"
+            rightIcon={
+              <ClipboardList
+                className="size-3.5"
+                aria-hidden
+              />
+            }
+          >
+            {t("list.pasteList")}
+          </Button>
+        )}
+
+        {canAdd && (
+          <Button
+            variant="ghost"
+            size="xs"
+            onClick={startAdding}
             rightIcon={
               <Plus
                 className="size-3.5"
@@ -419,6 +452,15 @@ export function TaskAccordion({
             <TaskComposer
               group={addToGroup}
               onDone={() => setIsAdding(false)}
+            />
+          </div>
+        )}
+
+        {isPasting && addToGroup && (
+          <div className="pt-1 pb-2">
+            <TaskPaste
+              group={addToGroup}
+              onDone={() => setIsPasting(false)}
             />
           </div>
         )}

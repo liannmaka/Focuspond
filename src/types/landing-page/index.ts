@@ -39,7 +39,7 @@ export type FaqKey =
   | "no-account"
   | "vibe-switcher";
 
-export type FooterNavKey = "pricing" | "contact" | "getStarted" | "waitlist";
+export type FooterNavKey = "contact" | "getStarted" | "waitlist";
 
 export interface NavLink {
   /** Section id; also the translation key under `marketing.nav`. */

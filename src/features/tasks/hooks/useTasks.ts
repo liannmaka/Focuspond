@@ -150,6 +150,13 @@ export async function addTask(
   return guardWrite("task.add", () => taskDB.add(input));
 }
 
+/** A pasted list, added as one write. See taskDB.addMany. */
+export async function addManyTasks(
+  inputs: readonly NewTaskInput[]
+): Promise<number[] | undefined> {
+  return guardWrite("task.add", () => taskDB.addMany(inputs));
+}
+
 export async function toggleTask(
   id: number,
   completed: boolean
