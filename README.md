@@ -148,7 +148,7 @@ rest of the gate CI runs.
 | [CLAUDE.md](CLAUDE.md)                               | Conventions and gotchas for anyone — human or agent — writing code here.                                        |
 | [docs/features/focus.md](docs/features/focus.md)     | The session clock, breaks, and the shared tick. Read before touching the timer.                                 |
 | [docs/features/capture.md](docs/features/capture.md) | The two ways tasks get in — paste a list, and a URL that adds one — with the set-up recipes.                    |
-| [docs/features/i18n.md](docs/features/i18n.md)       | Six locales, how to add copy or a namespace.                                                                    |
+| [docs/features/i18n.md](docs/features/i18n.md)       | Two locales (English + Naijá), how to add copy or a namespace, and why a new English string needs a Pidgin one. |
 | [docs/features/sync.md](docs/features/sync.md)       | Why there is no sync yet, and what has to be true first.                                                        |
 
 ---

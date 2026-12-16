@@ -50,9 +50,18 @@ pnpm format         # prettier --write
   requires Supabase vars in a local `.env.local` (copy from `.env.example`).
 - **Path aliases** (no `baseUrl`): `@/components/*`, `@/features/*`, `@/data/*`,
   `@/lib/*`, `@/types/*`, `@/hooks/*`, `@/i18n/*`, `@/styles/*`.
-- **i18n:** copy is not hardcoded in most marketing/mood/nav surfaces — it lives in
-  `src/i18n/messages/{locale}/`. English is the source of truth; other locales fall
-  back to it. See **`docs/features/i18n.md`** before touching translations.
+- **i18n:** copy is **never** hardcoded. It lives in `src/i18n/messages/{locale}/`,
+  English is the source of truth, and both locales are complete (426 keys). A
+  missing key falls back to English at runtime and **fails the test suite** in
+  development, so a new English string needs its Pidgin string in the same commit.
+  That rule exists because the fallback is silent: the catalogs once sat 193
+  strings short while every screen rendered English and nothing reported it.
+  Two things a coverage number cannot see, both of which shipped:
+  **a value identical to English** (count by value, not by key presence), and
+  **a string nobody extracted** (`/contact`, the 404, both error boundaries and
+  the dashboard heading were hardcoded while the count read 100%). When checking
+  a locale, scan the components too, not just the JSON. See
+  **`docs/features/i18n.md`** before touching translations.
 - **Data:** IndexedDB (`src/lib/db/indexedDB.ts`) is the source of truth. Read it
   through `useLiveQuery` (`dexie-react-hooks`) — see `src/features/tasks/hooks/useTasks.ts`
   for the pattern. **Do not add a Zustand store mirroring stored data**: it would be
@@ -78,12 +87,33 @@ pnpm format         # prettier --write
   trash, no server copy), and an undo in a toast is only as good as the reader's
   chance of reaching it before it disappears. Use `ConfirmDialog`, which focuses
   Cancel, not the destructive button.
-- **Two traps that fail silently**, both already paid for:
+- **Three traps that fail silently**, all already paid for:
   `<Button>` takes an explicit prop list and **does not forward a ref or spread
   the rest** — JSX skips type checking on hyphenated attribute names, so
   `aria-label="…"` on it compiles, renders nothing and reads like working code
-  (use `ariaLabel`). And next-intl **splits message keys on dots**, so a flat
-  catalog key like `"task.add"` renders as the raw path; nest it instead.
+  (use `ariaLabel`). next-intl **splits message keys on dots**, so a flat
+  catalog key like `"task.add"` renders as the raw path; nest it instead. And a
+  **present translation can still be broken**: drop the `{count}` from a plural
+  or write `{titel}` and next-intl does not throw, it reports an error and
+  renders the raw key path, so the screen shows a stray `tasks.list.left`. No
+  key check sees it, because the key is there — `messages.test.ts` renders every
+  message in both locales at three plural counts instead.
+- **`getTranslations` is server-only.** Reach for `useTranslations` in anything
+  that sits behind a `"use client"` boundary, **including a component merely
+  imported by a client component** — `DashboardPanel` is a plain function with
+  no directive of its own, but `Sidebar` imports it, so `next-intl/server` cannot
+  run there. `getTranslations` suits a route file Next renders itself
+  (`loading.tsx`, `not-found.tsx`, a server `page.tsx`). Getting it wrong makes
+  an async component the test renderer cannot mount, which is how the Sidebar
+  tests caught it.
+- **Design tokens are the whole palette** (`src/styles/globals.css`, "Warm
+  Water"). Eleven variables restyle every surface in the app; no component holds
+  a colour. Light neutrals are warm cream (hue ~78), dark keeps a green-teal cast
+  because warmth at that depth reads as mud. The file's own guard: **surface
+  chroma stays below 0.020**, and no value changes without re-checking contrast
+  against the surface it sits on. Apricot is light — it carries `--accent-ink`,
+  never white, and never sets body text on a light surface (`--accent-text` is
+  the only accent that clears 4.5:1 on cream).
 - **Testing:** Vitest + Testing Library; tests live beside code as `*.test.ts(x)`.
   Components need the intl provider — render them with `renderWithIntl` from
   `@/test/renderWithIntl` (it loads the real English catalog). DB tests import

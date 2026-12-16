@@ -1,28 +1,45 @@
 # FocusPond roadmap — MVP and beyond
 
-Status: **the MVP is code-complete** (`ce6153e`). 474 tests.
+Status: **the MVP is code-complete and localised** (`7a728c9`). 485 tests.
 
 The whole loop works: check in → the frog is chosen with your energy in mind →
 a focus session that survives a reload → a mindful break → a streak and a
 day's-end note. Tasks get in by typing, by pasting a list, or from a URL, and
-your data can be exported and restored as a file.
+your data can be exported and restored as a file. Every string a reader can
+reach exists in both locales.
 
 **What is actually left**
 
-|                |                                                                                                                                                                                                                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| To deploy      | **Merge `chore/design` into `development`.** The branch is 31 commits ahead, `development` is what Vercel builds, and until that merge the live site is the old marketing-only build where `/home/today` 404s. Check the Supabase env vars exist in the Vercel project first: `src/lib/env.ts` fails fast, so a missing one is a red build. |
-| Needs a device | The phone test in M7. Install, airplane mode, run the loop. Needs HTTPS — a service worker refuses `http://192.168.x.x`, so use the deployed URL, not your LAN address.                                                                                                                                                                     |
-| Before posting | Analytics, so a launch teaches you something. See M7 for the position, which is not the obvious one.                                                                                                                                                                                                                                        |
-| Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                                                                                                                                                                                                     |
+|                |                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| To deploy      | **Merge `chore/design` into `development`.** The branch is 33 commits ahead, 0 behind (a fast-forward), `development` is what Vercel builds, and until that merge the live site is the old marketing-only build where `/home/today` 404s. Check the Supabase env vars exist in the Vercel project first: `src/lib/env.ts` fails fast, so a missing one is a red build. |
+| Needs a device | The phone test in M7. Install, airplane mode, run the loop. Needs HTTPS — a service worker refuses `http://192.168.x.x`, so use the deployed URL, not your LAN address.                                                                                                                                                                                                |
+| Before posting | Analytics, so a launch teaches you something. See M7 for the position, which is not the obvious one.                                                                                                                                                                                                                                                                   |
+| Needs you      | **Read the Pidgin.** Coverage is complete, review is not: everything drafted 2026-12 is `reviewed: false` in `src/i18n/messages/_status.json`. Start with the contact page and the twelve break prompts in `focus.json` — the longest prose in the app, and the likeliest to read stiff to a speaker.                                                                  |
+| Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                                                                                                                                                                                                                                |
 
 **If you are picking this up on another machine:**
 
-1. `pnpm install` — the lockfile has moved.
-2. `cp .env.example .env.local` — the placeholders are enough unless you are
-   working on the waitlist or contact form.
-3. `pnpm test` to confirm the environment is sane. CI runs under
+1. `git checkout chore/design && git pull` — this is the branch with everything
+   on it. `development` is 33 commits behind and will look like an older app.
+2. `pnpm install` — the lockfile has moved.
+3. `cp .env.example .env.local` — the placeholders are enough unless you are
+   working on the waitlist or contact form. The build fails fast without them
+   (`src/lib/env.ts`), so this is not optional even to run `pnpm build`.
+4. `pnpm test` to confirm the environment is sane. CI runs under
    `TZ=Europe/London`, so a date test can fail there and pass here.
+
+**Then, in this order:**
+
+1. **Merge to `development` and let Vercel deploy.** Nothing below can be tested
+   properly until the live URL is the real app, because the phone test needs
+   HTTPS.
+2. **Phone test** (M7's "Done" list). Write the issues down as you find them;
+   fixing mid-test loses your place and you stop finding things.
+3. **Desktop pass in both locales**, including the surfaces that only appear
+   when something goes wrong: `/contact` after a failed submit, a 404, an error
+   boundary.
+4. **Fix the list**, then analytics, then post.
 
 **Your data does not travel.** Tasks, moods, sessions and reflections are in
 IndexedDB on the device that made them, so a fresh laptop opens an empty,
@@ -40,6 +57,28 @@ replaces rather than merges, so whatever is on the second machine is lost.
 > than parked on a stranger. The machinery is untouched: adding a locale back
 > is a folder and two lines, and should happen when a fluent speaker is
 > attached, not before. See [features/i18n.md](features/i18n.md).
+>
+> **Pidgin is now complete: 426 keys, nothing missing.** Getting there took two
+> corrections worth carrying forward. First, a count that only checks whether
+> keys _exist_ reported the catalogs finished while 193 strings were absent and
+> 52 more were byte-identical to English — **measure by value.** Second, even a
+> correct count cannot see a string that was never extracted: the contact page,
+> the 404, both error boundaries, the dashboard heading and the route loading
+> state were hardcoded English while every number read 100%. `messages.test.ts`
+> now fails on a missing key and renders every message in both locales, so
+> **adding an English string means adding its Pidgin string in the same
+> commit.**
+
+> **The light palette is warm again ("Warm Water").** The redesign had moved the
+> neutrals to a cool green-teal; the landing page read as watered-down against
+> the live version, which was right. Surfaces, lines and ink are back on a warm
+> cream hue (~78) and the accent is back to the bright apricot `#FF9472`. The
+> token architecture did not change — eleven variables in
+> `src/styles/globals.css` restyled every surface without touching a component,
+> which is the argument for doing the full redesign _after_ shipping. Contrast
+> improved on every pairing (ink on ground 15.96:1 → 17.26:1, dark ink on accent
+> 5.38:1 → 8.46:1). Dark mode deliberately keeps the teal cast: warm neutrals at
+> that depth read as mud.
 
 This is the plan of record. It supersedes any earlier milestone numbering.
 
@@ -657,9 +696,25 @@ frog, and accepts a reflection note that survives reload.
   architecture is "your data stays here", the tracker is the part a sceptical
   reader checks first.
 
+- ~~**Finish Pidgin, or stop claiming it**~~ — ✅ **done.** The Vibe Switcher
+  offered a language the app only half spoke: 193 keys absent, 52 more identical
+  to English, and six surfaces hardcoded so no count could see them. All 426 keys
+  now exist in both locales and `messages.test.ts` keeps it that way. The
+  surfaces that were hardcoded are worth naming, because they are the ones nobody
+  looks at twice: `/contact` (including its six Zod validation messages, the copy
+  a reader meets _after_ making a mistake), the 404, both `error.tsx`
+  boundaries, the dashboard panel heading, the route-level loading state, and the
+  nav/footer `aria-label`s — which a Pidgin screen-reader user heard in English.
+- ~~**The landing page looked "watered down"**~~ — ✅ **done**, and the diagnosis
+  mattered more than the fix: it was a palette change, not a layout change. The
+  redesign had moved the neutrals to cool green-teal. Eleven token values in
+  `globals.css` put them back on warm cream with a brighter apricot, and every
+  contrast pairing improved. No component changed, which is the evidence that a
+  full redesign after shipping is cheap. See the "Warm Water" note at the top.
+
 **Done:** on a phone that has never opened it — install to home screen, enable
 airplane mode, check in, pick a frog, run a session, take a break, see the streak.
-Every visible control does something.
+Every visible control does something, in both languages.
 
 ### M8 — Accounts + backup · 19 hrs · weeks 14–19
 
@@ -733,12 +788,17 @@ Only one deferral needs copy edited — cross-device sync:
 - `marketing.faqs.items.no-account.answer` — drop the trailing _"and sync across
   devices"_.
 
-**Files: `src/i18n/messages/{en,fr,pcm}/marketing.json` — three only.** `ig`, `yo`
-and `ha` have no `faqs` block and fall back to English. Restore both strings at M9.
+**Files: `src/i18n/messages/{en,pcm}/marketing.json` — two.** `fr`, `ig`, `yo` and
+`ha` were deleted before launch (see the locale note at the top). Restore both
+strings at M9.
 
-All new in-app copy is **English-only**. `src/i18n/request.ts` deep-merges English
-underneath every locale, and `messages.test.ts` only forbids _extra_ keys in a
-locale, never missing ones. Six locales therefore cost nothing per feature.
+**This entry's old advice has been reversed.** It used to say new in-app copy
+could be English-only, because the loader deep-merges English underneath every
+locale and the test forbade only _extra_ keys. That is exactly how the catalogs
+came to sit 193 strings short with nothing reporting it. `messages.test.ts` now
+fails on a **missing** key too, so each new English string costs one Pidgin
+string, written in the same commit. Two locales is the number that makes that
+affordable, which is the other half of the argument for cutting the four.
 
 ---
 
@@ -767,6 +827,9 @@ Each milestone has its own "Done" test above. Across the whole plan:
 
 ```bash
 pnpm typecheck && pnpm lint && pnpm test
+pnpm build                                   # needs .env.local; catches what
+                                             # jsdom cannot, e.g. a server-only
+                                             # import behind a client boundary
 pnpm dev
 ```
 
@@ -780,6 +843,9 @@ The end-to-end acceptance test for M7, on a device that has never run it:
 6. Finish → break screen with a prompt suited to that energy.
 7. `/analytics` shows a 1-day streak and accepts a reflection.
 8. Every visible control does something. No dead buttons, no lies.
+9. **Switch to Naijá and walk it again.** The dev server caches message
+   catalogs, so restart it after editing one or you will be reading English and
+   blaming the switcher.
 
 ---
 
