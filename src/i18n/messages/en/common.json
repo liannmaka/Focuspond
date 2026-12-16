@@ -63,7 +63,8 @@
     "guestMode": "Guest Mode",
     "setMood": "Set your mood",
     "signIn": "Sign In",
-    "searchTask": "Search task"
+    "searchTask": "Search task",
+    "loading": "Loading"
   },
   "offline": {
     "title": "You're offline",
@@ -112,5 +113,21 @@
       "title": "FocusPond can’t reach its storage",
       "body": "Your tasks live in this browser, and it is refusing access. That is often site data being blocked, or a private window. Anything you do now will not be kept."
     }
+  },
+  "a11y": {
+    "home": "Go to the homepage",
+    "menu": "Toggle navigation menu"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "An unexpected error occurred. You can try again, or head back home.",
+    "appBody": "We hit a snag loading this part of your workspace. Try again, or go home.",
+    "retry": "Try again",
+    "home": "Go home"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "home": "Back to home"
   }
 }

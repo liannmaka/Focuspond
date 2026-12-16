@@ -1,12 +1,22 @@
 /**
  * Central locale configuration for FocusPond's i18n ("Vibe Switcher").
  *
- * One unified locale axis: English is the calm default, Nigerian Pidgin carries
- * the relaxed vibe, and the rest are localization/inclusion. Locale codes are
- * BCP-47 so they map directly onto the <html lang> attribute.
+ * Two languages, deliberately. English is the calm default and Nigerian Pidgin
+ * carries the relaxed vibe — the pair the Vibe Switcher was actually for.
+ *
+ * Igbo, Yoruba, Hausa and French were cut. They were written without fluent
+ * speakers and nobody could verify them, which made them a liability wearing a
+ * feature's clothes: an English interface tells a Yoruba speaker nothing bad
+ * about this app, while unchecked Yoruba tells them it shipped unread. They
+ * also made every copy change a silent debt — a hero rewrite once left five
+ * locales still selling the previous positioning.
+ *
+ * The machinery stays, and adding a locale back is a folder plus two lines, so
+ * this is a decision about what can be *maintained*, not about reach. Locale
+ * codes are BCP-47 so they map directly onto the <html lang> attribute.
  */
 
-export const locales = ["en", "pcm", "ig", "yo", "ha", "fr"] as const;
+export const locales = ["en", "pcm"] as const;
 
 export type Locale = (typeof locales)[number];
 
@@ -52,10 +62,6 @@ export const SUPPORTED_LANGUAGES: LanguageConfig[] = [
     nativeName: "Naijá",
     vibeLabel: "Relaxed",
   },
-  { code: "ig", name: "Igbo", nativeName: "Igbo" },
-  { code: "yo", name: "Yoruba", nativeName: "Yorùbá" },
-  { code: "ha", name: "Hausa", nativeName: "Hausa" },
-  { code: "fr", name: "French", nativeName: "Français" },
 ];
 
 export function isLocale(value: string | undefined | null): value is Locale {

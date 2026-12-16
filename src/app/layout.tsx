@@ -105,7 +105,7 @@ export const metadata: Metadata = {
 // chrome blends into the page instead of announcing the accent colour.
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f1f4f3" },
+    { media: "(prefers-color-scheme: light)", color: "#fdf9f3" },
     { media: "(prefers-color-scheme: dark)", color: "#0a1211" },
   ],
 };

@@ -10,6 +10,7 @@ import LanguageSwitcher from "@/features/i18n/components/LanguageSwitcher";
 const Footer = () => {
   const pathName = usePathname();
   const t = useTranslations("marketing.footer");
+  const a11y = useTranslations("common.a11y");
 
   return (
     <footer className="py-10 px-10">
@@ -23,8 +24,8 @@ const Footer = () => {
             <Link
               href="/"
               className="text-ink font-sora text-2xl font-semibold tracking-tight -ml-2 pt-1"
-              title="Go to the homepage"
-              aria-label="Go to the homepage"
+              title={a11y("home")}
+              aria-label={a11y("home")}
             >
               <span>Focus</span>
               <span className="text-accent-text">Pond</span>

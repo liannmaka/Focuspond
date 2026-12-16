@@ -4,16 +4,21 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================================
-   FocusPond — "Deep Water"
+   FocusPond — "Warm Water"
 
-   The neutrals carry a faint green-teal cast so the pond lives in the
-   substrate rather than in an illustration. Two-colour system: apricot is the
-   action colour, teal is ambient/state. Teal is never a surface fill on
-   ordinary chrome.
+   Light neutrals are a warm cream (hue ~78), so the page reads as paper in
+   morning light rather than as cool glass. Dark neutrals keep the green-teal
+   cast: at that depth warmth reads as mud, and the pond needs somewhere to
+   live. Two-colour system: apricot is the action colour, teal is
+   ambient/state. Teal is never a surface fill on ordinary chrome.
 
    GUARD: surface chroma stays below 0.020 in oklch. Above that the cast
-   becomes nameable and the UI slides into "hospital green". Current ceiling
-   is 0.0060 (light) and 0.0160 (dark).
+   becomes nameable — "hospital green" cool, "nicotine" warm. Current ceiling
+   is 0.0165 (light) and 0.0160 (dark).
+
+   Apricot is LIGHT. It carries dark ink, never white, and never sets body
+   text on a light surface: --accent-text exists for that and is the only
+   accent that clears 4.5:1 on cream.
 
    Every pairing below is verified at WCAG AA. Do not adjust a value without
    re-checking it against the surface it sits on.
@@ -23,31 +28,29 @@
   color-scheme: light;
 
   /* --- surfaces: ground -> raised -> overlay ------------------------------ */
-  --surface: oklch(0.9646 0.0034 174.48); /* #F1F4F3  page ground */
+  --surface: oklch(0.9835 0.009 78.28); /* #FDF9F3  page ground */
   --surface-raised: oklch(1 0 0); /* #FFFFFF  cards, panels */
-  --surface-sunken: oklch(0.9387 0.006 170.44); /* #E7ECEA  wells, inputs */
-  --surface-overlay: oklch(0.9873 0.0011 197.14); /* #FAFBFB  bars, menus */
+  --surface-sunken: oklch(0.9486 0.0165 79.35); /* #F4EDE2  wells, inputs */
+  --surface-overlay: oklch(0.992 0.0073 80.72); /* #FFFCF7  bars, menus */
 
   /* --- ink ---------------------------------------------------------------- */
-  --ink: oklch(0.2088 0.0193 178.16); /* #0E1B18  15.96:1 on surface */
-  --ink-muted: oklch(0.4865 0.0183 176.43); /* #55635F   5.69:1 on surface */
+  --ink: oklch(0.2007 0.0101 52.89); /* #1A1512  17.26:1 on surface */
+  --ink-muted: oklch(0.4515 0.0198 70.23); /* #5D544A   7.07:1 on surface */
   --ink-subtle: oklch(
-    0.6182 0.0163 175.39
-  ); /* #7C8985   3.29:1 — non-essential only */
+    0.6026 0.0234 71.97
+  ); /* #8A7F72   3.74:1 — non-essential only */
 
   /* --- lines -------------------------------------------------------------- */
-  --line: oklch(0.884 0.0101 181.38); /* #D2DBD9 */
-  --line-soft: oklch(0.938 0.0069 174.37); /* #E6ECEA */
-  --line-strong: oklch(0.8188 0.0148 180.61); /* #BAC7C4 */
+  --line: oklch(0.8887 0.0213 79.09); /* #E2D9CB */
+  --line-soft: oklch(0.9365 0.0165 79.35); /* #F0E9DE */
+  --line-strong: oklch(0.8253 0.0281 78.16); /* #D0C4B2 */
 
   /* --- accent: apricot, carrying DARK ink (white fails AA on it) ---------- */
-  --accent: oklch(0.6557 0.1689 37.71); /* #E4643C  fills */
-  --accent-hover: oklch(
-    0.6924 0.1524 41.03
-  ); /* #EE7350  brightens, not darkens */
-  --accent-ink: oklch(0.198 0.0247 45.62); /* #1F120C   5.38:1 on accent */
-  --accent-text: oklch(0.5387 0.1445 40.13); /* #B14A22   5.42:1 on raised */
-  --accent-soft: oklch(0.9487 0.0208 43.85); /* #FBEAE3  tinted fill */
+  --accent: oklch(0.7726 0.1378 38.37); /* #FF9472  fills */
+  --accent-hover: oklch(0.8086 0.1122 39); /* #FFA78A  brightens, not darkens */
+  --accent-ink: oklch(0.198 0.0247 45.62); /* #1F120C   8.46:1 on accent */
+  --accent-text: oklch(0.5244 0.1375 41.88); /* #A9491F   5.74:1 on raised */
+  --accent-soft: oklch(0.958 0.023 48.47); /* #FFEDE4  tinted fill */
 
   /* --- ambient: teal. State and atmosphere, never ordinary chrome --------- */
   --ambient: oklch(0.4908 0.0783 180.89); /* #1E6F63 */
@@ -76,7 +79,7 @@
   --ripple-strength: 13%;
 
   /* --- elevation ---------------------------------------------------------- */
-  --shadow-rgb: 14 27 24;
+  --shadow-rgb: 26 21 18;
   --elev-1:
     0 1px 2px rgb(var(--shadow-rgb) / 0.05),
     0 1px 3px rgb(var(--shadow-rgb) / 0.04);

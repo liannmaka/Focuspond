@@ -132,7 +132,9 @@ Per-feature references live in **`docs/features/`** — read the relevant one be
 extending a feature:
 
 - [`docs/features/i18n.md`](docs/features/i18n.md) — multi-language "Vibe Switcher"
-  (6 locales, next-intl, cookie-based, English fallback).
+  (English + Nigerian Pidgin, next-intl, cookie-based, English fallback). Four
+  unverifiable locales were cut before launch; the reasoning is in that file,
+  because the pull to re-add them will come back.
 - [`docs/features/capture.md`](docs/features/capture.md) — the two ways tasks
   get in (paste a list, and a URL that adds one), and why the quick-add URL
   must strip its own parameter synchronously.

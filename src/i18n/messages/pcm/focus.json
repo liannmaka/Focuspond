@@ -1,0 +1,83 @@
+{
+  "eyebrow": "Focus session",
+  "freeTitle": "Free focus",
+  "blocks": "You don do {done} out of {total} focus blocks",
+  "back": "Go back to today",
+  "idle": {
+    "body": "{minutes} minutes for dis one thing. Di clock dey run on im own, so you fit close di tab, reload, come back; e go still keep di time for you.",
+    "action": "Start {minutes} minutes"
+  },
+  "running": {
+    "label": "Time wey remain",
+    "hint": "Nothing else dey find you right now.",
+    "abandon": "End session"
+  },
+  "busy": {
+    "title": "One session dey run already",
+    "body": "Na one at a time. End am, or go back make you finish am.",
+    "abandon": "End dat session"
+  },
+  "missing": {
+    "title": "Dat task no dey dis device",
+    "body": "Maybe dem don delete am, or na another browser create am. Tasks dey stay for di device wey make dem."
+  },
+  "break": {
+    "eyebrow": "Mindful break",
+    "done": "Session don finish",
+    "credited": "Dat na one focus block wey you don do.",
+    "task": "for “{title}”.",
+    "label": "Break go end in",
+    "suggested": "~{minutes} min",
+    "action": "Go back to focus",
+    "prompts": {
+      "box-breathing": {
+        "title": "Box breathing",
+        "body": "Breathe in for four, hold am for four, let am out for four, hold for four. Four rounds don do."
+      },
+      "long-exhale": {
+        "title": "One long breath out",
+        "body": "Breathe in through your nose, then release di air slow slow, make e take twice di time wey e take come in."
+      },
+      "one-breath": {
+        "title": "Just one breath",
+        "body": "One slow breath, follow am from start to finish. Na dat na di whole exercise."
+      },
+      "eyes-off-screen": {
+        "title": "Look away",
+        "body": "Find something wey far reach six metres make your eye rest for am. Screen dey make eye stay for one distance too long."
+      },
+      "window-gaze": {
+        "title": "Look through window",
+        "body": "Pick one thing outside make you watch am small. Weather count. Even pigeon count."
+      },
+      "water": {
+        "title": "Go drink water",
+        "body": "Fill one cup, stand up drink am. Di waka go there na part of am."
+      },
+      "do-nothing": {
+        "title": "Do nothing",
+        "body": "No be your phone, no be quick email. Just sit down quiet make boredom catch you for five minutes. E dey allowed."
+      },
+      "shoulder-roll": {
+        "title": "Roll your shoulder",
+        "body": "Five slow circles backward, five forward. Notice where dem been dey before you start."
+      },
+      "neck-release": {
+        "title": "Free your neck",
+        "body": "Bring one ear down go your shoulder, breathe there for small seconds. Then do di other side. No pull am."
+      },
+      "stand-and-reach": {
+        "title": "Stand up reach up",
+        "body": "Straighten up, raise both hand go up, breathe in. Bring dem down slow as you breathe out."
+      },
+      "walk-it-out": {
+        "title": "Waka go another place",
+        "body": "Another room, di corridor, di end of di street. Anywhere wey no be dis chair."
+      },
+      "shake-it-off": {
+        "title": "Shake am comot",
+        "body": "Stand up shake your hand, arm and leg for thirty seconds. E go look somehow, but e dey work."
+      }
+    }
+  }
+}

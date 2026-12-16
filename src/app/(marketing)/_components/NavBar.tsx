@@ -13,6 +13,7 @@ import ThemeToggle from "@/features/theme/components/ThemeToggle";
 
 const NavBar = () => {
   const t = useTranslations("marketing.nav");
+  const a11y = useTranslations("common.a11y");
   const [isVisible, setIsVisible] = useState<boolean>(true);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<string>("");
@@ -101,8 +102,8 @@ const NavBar = () => {
           <Link
             href="/"
             className="font-sora text-2xl font-semibold tracking-tight -ml-2 pt-1"
-            title="Go to the homepage"
-            aria-label="Go to the homepage"
+            title={a11y("home")}
+            aria-label={a11y("home")}
           >
             <span>Focus</span>
             <span className="text-accent-text">Pond</span>
@@ -149,7 +150,7 @@ const NavBar = () => {
             onClick={toggleMenu}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            aria-label="Toggle navigation menu"
+            aria-label={a11y("menu")}
             className="cursor-pointer bg-ambient-soft text-ink p-1 rounded-md hover:scale-[1.04]"
           >
             {isOpen ? <X /> : <Menu />}

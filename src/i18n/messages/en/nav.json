@@ -22,5 +22,8 @@
   },
   "filters": {
     "heading": "Filter tasks"
+  },
+  "panel": {
+    "heading": "Dashboard"
   }
 }

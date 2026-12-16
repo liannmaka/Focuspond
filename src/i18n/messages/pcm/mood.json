@@ -1,5 +1,5 @@
 {
-  "welcome": "Welcome to Focuspond!",
+  "welcome": "You welcome to Focuspond!",
   "intro": "Make we start with small mood check-in",
   "question": "How you dey feel this {period}?",
   "periods": {
@@ -32,7 +32,7 @@
     },
     "okay": {
       "label": "Okay",
-      "description": "Normal energy"
+      "description": "Energy dey normal"
     },
     "tired": {
       "label": "Tired",

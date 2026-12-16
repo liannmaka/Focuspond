@@ -4,14 +4,14 @@
     "pond": "Pond"
   },
   "cta": {
-    "startForFree": "Start for free",
-    "learnMore": "Learn More",
+    "startForFree": "Start am free",
+    "learnMore": "Know more",
     "getStarted": "Make we start"
   },
   "language": {
     "label": "Language",
     "vibeSwitcher": "Vibe Switcher",
-    "choosePrompt": "Choose your vibe"
+    "choosePrompt": "Pick your vibe"
   },
   "theme": {
     "label": "Theme",
@@ -31,14 +31,14 @@
   },
   "auth": {
     "backHome": "Go back home",
-    "notWired": "Account never connect yet — dis form no dey send anywhere.",
+    "notWired": "Account never connect yet, so dis form no dey send anywhere.",
     "fields": {
       "name": "Name",
       "namePlaceholder": "Your name",
       "email": "Email",
       "emailPlaceholder": "you@example.com",
       "password": "Password",
-      "passwordPlaceholder": "At least 8 characters"
+      "passwordPlaceholder": "Make e reach 8 characters"
     },
     "login": {
       "title": "Welcome back",
@@ -56,13 +56,78 @@
     },
     "guest": {
       "prompt": "Or just skip am for now",
-      "link": "Continue as guest"
+      "link": "Enter as guest"
     }
   },
   "app": {
     "guestMode": "Guest Mode",
-    "setMood": "Set your mood",
+    "setMood": "Talk how you dey",
     "signIn": "Sign In",
-    "searchTask": "Find task"
+    "searchTask": "Find task",
+    "loading": "E dey load"
+  },
+  "offline": {
+    "title": "You no dey online",
+    "body": "FocusPond dey keep your tasks, your Frog and your focus sessions for dis device, so plenty of am still dey work even when network no dey.",
+    "retry": "Try again",
+    "restored": "You don come back online.",
+    "continue": "Go to today",
+    "pill": "Offline",
+    "pillHint": "Network no dey. Your work don save for dis device."
+  },
+  "session": {
+    "focus": "Dey focus · {time}",
+    "break": "Dey rest · {time}",
+    "resume": "Go back to di session"
+  },
+  "writeError": {
+    "title": "No fit save {what}",
+    "body": "Your device refuse di save. Nothing else lost, so try am again small time.",
+    "full": "Dis device no get space again. Free small space, then try again.",
+    "ops": {
+      "task": {
+        "add": "your new task",
+        "update": "wetin you change",
+        "delete": "dat delete",
+        "complete": "your progress",
+        "frog": "your Frog"
+      },
+      "mood": {
+        "add": "your check-in"
+      },
+      "session": {
+        "start": "your focus session",
+        "end": "your focus session"
+      },
+      "reflection": {
+        "save": "your note"
+      }
+    }
+  },
+  "storage": {
+    "blocked": {
+      "title": "Another tab dey hold your data",
+      "body": "FocusPond dey open for another tab wey still dey run old version. Close dat tab, then reload dis one. Nothing lost."
+    },
+    "failed": {
+      "title": "FocusPond no fit reach im storage",
+      "body": "Your tasks dey live inside dis browser, and e dey refuse access. Na usually site data wey dem block, or private window. Anything you do now no go save."
+    }
+  },
+  "a11y": {
+    "home": "Go to di homepage",
+    "menu": "Open or close di menu"
+  },
+  "error": {
+    "title": "Something don happen",
+    "body": "Error wey we no expect happen. You fit try again, or go back home.",
+    "appBody": "We get small wahala as we dey load dis part of your workspace. Try again, or go home.",
+    "retry": "Try again",
+    "home": "Go home"
+  },
+  "notFound": {
+    "title": "We no see di page",
+    "body": "Di page wey you dey find no dey, or dem don move am.",
+    "home": "Go back home"
   }
 }

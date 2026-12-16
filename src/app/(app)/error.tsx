@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import ErrorFallback from "@/components/ui/ErrorFallback";
 
 export default function AppError({
@@ -9,11 +10,13 @@ export default function AppError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const t = useTranslations("common.error");
+
   return (
     <ErrorFallback
       error={error}
       reset={reset}
-      description="We hit a snag loading this part of your workspace. Try again, or go home."
+      description={t("appBody")}
     />
   );
 }

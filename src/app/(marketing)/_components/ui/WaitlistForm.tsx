@@ -36,7 +36,10 @@ const SubmitButton = ({ isSubmitting, isValid, label }: SubmitButtonProps) => {
       // was real; the four the roadmap flagged were passed to `<Button>`,
       // which drops them (see its `ariaLabel` note).
       disabled={isSubmitting || !isValid}
-      className="font-sora cursor-pointer bg-accent hover:bg-accent-hover px-4 py-2.5 rounded-full m-2 text-accent-ink relative overflow-hidden font-medium group ring-4 ring-surface shadow-e1 disabled:opacity-50 disabled:cursor-not-allowed min-w-28"
+      // shrink-0 and whitespace-nowrap together: the input beside this is
+      // flex-1, which squeezed the button until its label wrapped onto two
+      // lines and made the whole pill twice as tall.
+      className="group relative m-2 shrink-0 cursor-pointer overflow-hidden rounded-full bg-accent px-4 py-2.5 font-sora font-medium whitespace-nowrap text-accent-ink ring-4 ring-surface shadow-e1 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
     >
       <span className="relative z-10">{label}</span>
       <span className="absolute inset-0 animate-shimmer bg-linear-to-r from-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

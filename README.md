@@ -49,7 +49,7 @@ https://focuspond.vercel.app/
 - **Data:** Dexie / IndexedDB — local-first, and the source of truth
 - **State:** `useLiveQuery` for anything stored; one Zustand store, for the
   clock the timer surfaces share
-- **i18n:** next-intl, six locales, English as the source
+- **i18n:** next-intl, English + Nigerian Pidgin, English as the source
 - **PWA:** Serwist (service worker, offline fallback, installable)
 - **Testing:** Vitest + Testing Library + fake-indexeddb
 - **Animation:** Framer Motion, lottie-react · **Icons:** Lucide React

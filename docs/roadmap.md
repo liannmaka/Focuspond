@@ -13,7 +13,6 @@ your data can be exported and restored as a file.
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | To deploy      | **Merge `chore/design` into `development`.** The branch is 31 commits ahead, `development` is what Vercel builds, and until that merge the live site is the old marketing-only build where `/home/today` 404s. Check the Supabase env vars exist in the Vercel project first: `src/lib/env.ts` fails fast, so a missing one is a red build. |
 | Needs a device | The phone test in M7. Install, airplane mode, run the loop. Needs HTTPS — a service worker refuses `http://192.168.x.x`, so use the deployed URL, not your LAN address.                                                                                                                                                                     |
-| Needs a person | Four nav labels, plus the hero and features copy in five locales, want a fluent speaker (see below).                                                                                                                                                                                                                                        |
 | Before posting | Analytics, so a launch teaches you something. See M7 for the position, which is not the obvious one.                                                                                                                                                                                                                                        |
 | Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                                                                                                                                                                                                     |
 
@@ -32,20 +31,15 @@ you want your own data there, Progress → **Your data** → _Download my data_ 
 the old machine, move the file yourself, and restore it on the new one. It
 replaces rather than merges, so whatever is on the second machine is lost.
 
-> **Translations needing a native check.** Two sets now.
->
-> The "Upcoming" rename (`3fa1c18`) was written without a fluent speaker:
-> `pcm` "Dey Come", `ig` "Na-abịa", `yo` "Tí ń bọ̀", `ha` "Mai zuwa". French
-> "À venir" is sound. One nav label each, in
-> `src/i18n/messages/<locale>/nav.json` → `tabs.week`.
->
-> And the repositioned hero: `marketing.hero.title`, `hero.subtitle`,
-> `features.title` and `features.subtitle` were **deleted** from all five
-> non-English locales, because they still translated the old eight-feature
-> pitch and would have gone on selling it everywhere but English. Those four
-> keys now fall back to English, so a French visitor reads an English hero
-> above translated copy. Right message, wrong language — better than the
-> reverse, and it needs a speaker rather than code.
+> **The locale list is two: English and Nigerian Pidgin.** Igbo, Yorùbá, Hausa
+> and French were cut before launch. They were LLM-drafted and unverifiable,
+> which made them a liability rather than a feature — and they turned every
+> copy change into silent debt, as the hero rewrite proved when five locales
+> went on selling the old positioning until someone noticed. Pidgin stays
+> because the maintainer can review it, so the translation debt is zero rather
+> than parked on a stranger. The machinery is untouched: adding a locale back
+> is a folder and two lines, and should happen when a fluent speaker is
+> attached, not before. See [features/i18n.md](features/i18n.md).
 
 This is the plan of record. It supersedes any earlier milestone numbering.
 
@@ -66,7 +60,7 @@ subtitle. Streaks are promised twice at benefit-card prominence.
 
 Before cutting anything, check `src/i18n/messages/en/marketing.json`. Cutting a
 promise usually costs more than building a small version of it, because the cut
-means editing copy across up to six locales.
+means editing copy across two locales.
 
 **2. Time is the binding constraint.** ~4 hrs/week, with gaps of weeks. So every
 milestone ends demoable, no schema change is split across milestones, and the

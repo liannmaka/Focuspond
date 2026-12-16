@@ -11,8 +11,8 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     // Both match --surface (light) in src/styles/globals.css so the splash and
     // browser chrome are continuous with the app's ground.
-    background_color: "#f1f4f3",
-    theme_color: "#f1f4f3",
+    background_color: "#fdf9f3",
+    theme_color: "#fdf9f3",
     icons: [
       {
         src: "/icons/icon-192x192.png",
