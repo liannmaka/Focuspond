@@ -147,8 +147,15 @@ pnpm format         # prettier --write
   confirm the new test _fails_, then restore it. A regression test that passes
   against the bug is worse than none: it reports coverage that does not exist.
 - **Commits:** conventional-commit house style (`type(scope): subject`, ≤60 chars,
-  imperative). **Never** add a `Co-Authored-By` or other trailer. Main branch is
-  `development`. Don't bypass hooks (lint-staged runs Prettier/ESLint on commit).
+  imperative). **Never** add a `Co-Authored-By` or other trailer. Don't bypass
+  hooks (lint-staged runs Prettier/ESLint on commit).
+- **Two branches, two jobs.** Work integrates on **`development`** (GitHub's
+  default; branch from it, PR into it). **`main` is production** — it is what
+  Vercel deploys, so merging `development` into `main` _is_ the release, and
+  nothing else is. Keep them in sync: `main` was left to rot once and the live
+  site served a build 62 commits old for over a year while every merge looked
+  successful. CI runs on both, deliberately, because a production branch that
+  skips the suite is the one place a green tick would have mattered.
 
 ## Docs
 

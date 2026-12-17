@@ -1,10 +1,15 @@
 name: CI
 
+# `main` is the production branch (it is what Vercel deploys), `development` is
+# where work integrates. Both are listed deliberately: when CI ran on
+# `development` alone, the branch that actually reached readers was the one
+# branch nothing verified. A release is a push to `main`, so a release has to be
+# a thing CI sees.
 on:
   pull_request:
-    branches: [development]
+    branches: [main, development]
   push:
-    branches: [development]
+    branches: [main, development]
 
 jobs:
   verify:
