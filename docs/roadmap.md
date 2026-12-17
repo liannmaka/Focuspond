@@ -1,6 +1,7 @@
 # FocusPond roadmap — MVP and beyond
 
-Status: **the MVP is code-complete and localised** (`7a728c9`). 485 tests.
+Status: **the MVP is code-complete, localised, and merged to `development`**
+(`9996c45`). 485 tests.
 
 The whole loop works: check in → the frog is chosen with your energy in mind →
 a focus session that survives a reload → a mindful break → a streak and a
@@ -10,18 +11,19 @@ reach exists in both locales.
 
 **What is actually left**
 
-|                |                                                                                                                                                                                                                                                                                                                                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| To deploy      | **Merge `chore/design` into `development`.** The branch is 33 commits ahead, 0 behind (a fast-forward), `development` is what Vercel builds, and until that merge the live site is the old marketing-only build where `/home/today` 404s. Check the Supabase env vars exist in the Vercel project first: `src/lib/env.ts` fails fast, so a missing one is a red build. |
-| Needs a device | The phone test in M7. Install, airplane mode, run the loop. Needs HTTPS — a service worker refuses `http://192.168.x.x`, so use the deployed URL, not your LAN address.                                                                                                                                                                                                |
-| Before posting | Analytics, so a launch teaches you something. See M7 for the position, which is not the obvious one.                                                                                                                                                                                                                                                                   |
-| Needs you      | **Read the Pidgin.** Coverage is complete, review is not: everything drafted 2026-12 is `reviewed: false` in `src/i18n/messages/_status.json`. Start with the contact page and the twelve break prompts in `focus.json` — the longest prose in the app, and the likeliest to read stiff to a speaker.                                                                  |
-| Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                                                                                                                                                                                                                                |
+|                |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| To deploy      | ✅ Merged into `development` (`9996c45`). **Releasing means merging `development` into `main`** — `main` is Vercel's Production Branch, so that merge is the deploy and nothing else is. A clean fast-forward: `main` has no commits `development` lacks. It had been abandoned at 2025-11-03 (PR #116) for 62 commits, which is why the live site kept serving the old design after the `chore/design` merge looked successful. **Env vars are per-environment in Vercel**, and the two kinds fail differently: the `NEXT_PUBLIC_*` pair is validated at module load, so a missing one is a red build, while `SUPABASE_FOCUSPOND_SERVICE_ROLE_KEY` is validated lazily (`getServerEnv()`), so it builds green and then 500s the first time someone submits contact or waitlist. A green deployment is therefore not evidence that key is set — submit the form once, deliberately, per environment.                                                       |
+| Needs a device | The phone test in M7. Install, airplane mode, run the loop. **Test on `development`'s preview URL, not production.** Vercel builds a preview for every non-production branch; use the stable branch alias (`focuspond-git-development-…`, under Domains on the deployment page), not the per-push hash URL. It is HTTPS, so the service worker loads and the PWA installs — `http://192.168.x.x` cannot, service workers refuse it. **Deployment Protection was set to Vercel Authentication / Standard Protection**, which leaves production public but puts a Vercel sign-in wall in front of every preview: on a phone that reads as a broken deploy, not a login. Disable it in Settings → Deployment Protection while testing, and know that preview URLs are then public and write to the **real** Supabase tables. The preview is a separate origin, so it has its own IndexedDB: a genuine first run, and not the data you will see after release. |
+| Before posting | Analytics, so a launch teaches you something. See M7 for the position, which is not the obvious one.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Needs you      | **Read the Pidgin.** Coverage is complete, review is not: everything drafted 2026-12 is `reviewed: false` in `src/i18n/messages/_status.json`. Start with the contact page and the twelve break prompts in `focus.json` — the longest prose in the app, and the likeliest to read stiff to a speaker.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Post-MVP       | M8 accounts (19 hrs), M9 sync (14 hrs).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
 **If you are picking this up on another machine:**
 
-1. `git checkout chore/design && git pull` — this is the branch with everything
-   on it. `development` is 33 commits behind and will look like an older app.
+1. `git checkout development && git pull` — `development` is where work
+   happens and carries everything. `main` is the production branch and only
+   moves at a release, so it will usually be behind; don't develop on it.
 2. `pnpm install` — the lockfile has moved.
 3. `cp .env.example .env.local` — the placeholders are enough unless you are
    working on the waitlist or contact form. The build fails fast without them
@@ -31,15 +33,20 @@ reach exists in both locales.
 
 **Then, in this order:**
 
-1. **Merge to `development` and let Vercel deploy.** Nothing below can be tested
-   properly until the live URL is the real app, because the phone test needs
-   HTTPS.
+1. **Push to `development` and use its Vercel preview URL.** That is the HTTPS
+   environment the phone test needs. Production stays on `main`, so the public
+   link keeps showing the last release while you break things.
 2. **Phone test** (M7's "Done" list). Write the issues down as you find them;
    fixing mid-test loses your place and you stop finding things.
 3. **Desktop pass in both locales**, including the surfaces that only appear
    when something goes wrong: `/contact` after a failed submit, a 404, an error
    boundary.
-4. **Fix the list**, then analytics, then post.
+4. **Fix the list on `development`**, re-testing on the same preview URL.
+5. **Release: merge `development` into `main`.** Only this changes what a
+   visitor sees. A green merge into `development` tells you nothing about the
+   public site — assuming otherwise is what left the live build 62 commits
+   stale for a year.
+6. Analytics, then post.
 
 **Your data does not travel.** Tasks, moods, sessions and reflections are in
 IndexedDB on the device that made them, so a fresh laptop opens an empty,
