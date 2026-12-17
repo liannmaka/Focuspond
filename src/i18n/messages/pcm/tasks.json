@@ -1,0 +1,113 @@
+{
+  "page": {
+    "today": "Today",
+    "week": "Dey Come",
+    "all": "All Tasks",
+    "backlog": "Backlog",
+    "completed": "Don Finish",
+    "progress": "You don do {done} out of {total}"
+  },
+  "energy": {
+    "high": "Deep work",
+    "medium": "Steady",
+    "low": "Light one"
+  },
+  "energyPanel": {
+    "heading": "Today energy",
+    "noMood": "You never check in today.",
+    "checkIn": "Check in →",
+    "noTasks": "Nothing dey planned for today yet.",
+    "fits": "{count} out of {total} today {count, plural, =1 {task fit} other {tasks fit}} am"
+  },
+  "frog": {
+    "eyebrow": "Frog of di day",
+    "start": "Start focus",
+    "swap": "Pick another one",
+    "blocks": "{count, plural, =1 {# focus block} other {# focus blocks}}",
+    "estimate": "~{minutes} min",
+    "energyMatch": "E match your energy",
+    "energyMismatch": "E heavy pass today energy",
+    "empty": {
+      "title": "Pick your Frog",
+      "body": "One task wey go make today count, even if nothing else happen. Choose am now and di rest of di day go quiet down.",
+      "action": "Choose your Frog"
+    },
+    "picker": {
+      "heading": "Which one go make today count?",
+      "ranked": "Dem arrange am by wetin fit your energy today.",
+      "noMood": "Check in for /mood and dem go arrange dis by how you dey feel.",
+      "empty": "Nothing dey planned for today yet.",
+      "current": "Di one wey dey now",
+      "close": "Close"
+    },
+    "suggestedEyebrow": "We suggest dis for today",
+    "eatenEyebrow": "Frog don chop",
+    "eatenBody": "Na dat one matter pass. Di rest of di day na your own.",
+    "accept": "Make dis one my Frog",
+    "resume": "Continue · {time}"
+  },
+  "groups": {
+    "today": "Today",
+    "week": "Dey Come",
+    "backlog": "Backlog",
+    "completed": "Don Finish",
+    "other": "Everything else"
+  },
+  "list": {
+    "addTask": "Add task",
+    "toggleGroup": "Open or close {group}",
+    "completeTask": "Mark {title} as done",
+    "left": "{count} remain",
+    "carriedFor": "E don carry over {count, plural, =1 {since yesterday} other {for # days}}",
+    "doneToday": "{count, plural, =1 {Don do today (1)} other {Don do today (#)}}",
+    "cleared": "{count, plural, =1 {Na dat one task you don finish} other {All # don finish}}",
+    "empty": {
+      "title": "Water dey calm",
+      "body": "Nothing dey here yet.",
+      "action": "Add your first task"
+    },
+    "emptyCompleted": {
+      "title": "Nothing never finish yet",
+      "body": "Task wey you tick go gather here."
+    },
+    "carriedYesterday": "Yesterday",
+    "pasteList": "Paste list"
+  },
+  "add": {
+    "placeholder": "Wetin you wan do?",
+    "energyLabel": "Energy wey dis one need",
+    "minutes": "Rough estimate",
+    "save": "Add",
+    "cancel": "Cancel",
+    "update": "Save",
+    "notesPlaceholder": "Add note (optional)"
+  },
+  "row": {
+    "actions": "Wetin you fit do for {title}",
+    "edit": "Edit",
+    "moveTo": "Move go",
+    "current": "Di one wey dey now",
+    "delete": "Delete",
+    "focusOn": "Start focus for {title}",
+    "makeFrog": "Make dis one di Frog",
+    "confirmDelete": {
+      "title": "You wan delete “{title}”?",
+      "body": "You no fit undo dis one. Di task and im note go comot, but any focus session wey you don finish for am go still dey your record.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    }
+  },
+  "paste": {
+    "heading": "Paste list",
+    "hint": "One task per line. Bullets, numbers and checkboxes go comot.",
+    "placeholder": "Finish di Q4 deck\nCall di supplier\n- [ ] Check di PR",
+    "action": "{count, plural, =0 {Add tasks} =1 {Add 1 task} other {Add # tasks}}",
+    "cancel": "Cancel",
+    "empty": "Paste or type make you see wetin go enter.",
+    "preview": "{count, plural, =0 {Nothing dey to add yet} =1 {1 task don ready} other {# tasks don ready}}",
+    "limit": "Na di first {count} only. Paste di rest after."
+  },
+  "quickAdd": {
+    "added": "“{title}” don enter today."
+  }
+}

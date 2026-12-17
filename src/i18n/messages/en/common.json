@@ -1,0 +1,133 @@
+{
+  "brand": {
+    "focus": "Focus",
+    "pond": "Pond"
+  },
+  "cta": {
+    "startForFree": "Start for free",
+    "learnMore": "Learn More",
+    "getStarted": "Get Started"
+  },
+  "language": {
+    "label": "Language",
+    "vibeSwitcher": "Vibe Switcher",
+    "choosePrompt": "Choose your vibe"
+  },
+  "theme": {
+    "label": "Theme",
+    "choosePrompt": "Choose your light",
+    "light": {
+      "label": "Light",
+      "hint": "Morning on the water"
+    },
+    "dark": {
+      "label": "Dark",
+      "hint": "Deep water"
+    },
+    "system": {
+      "label": "System",
+      "hint": "Follows your device"
+    }
+  },
+  "auth": {
+    "backHome": "Back to home",
+    "notWired": "Accounts aren't connected yet, so this form doesn't submit anywhere.",
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "password": "Password",
+      "passwordPlaceholder": "At least 8 characters"
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Pick up where the pond left off.",
+      "submit": "Sign in",
+      "altPrompt": "New to FocusPond?",
+      "altLink": "Create an account"
+    },
+    "signup": {
+      "title": "Start your pond",
+      "subtitle": "One task a day, chosen with intention.",
+      "submit": "Create account",
+      "altPrompt": "Already have an account?",
+      "altLink": "Sign in"
+    },
+    "guest": {
+      "prompt": "Or skip it for now",
+      "link": "Continue as guest"
+    }
+  },
+  "app": {
+    "guestMode": "Guest Mode",
+    "setMood": "Set your mood",
+    "signIn": "Sign In",
+    "searchTask": "Search task",
+    "loading": "Loading"
+  },
+  "offline": {
+    "title": "You're offline",
+    "body": "FocusPond keeps your tasks, your frog and your focus sessions on this device, so most of it still works without a connection.",
+    "retry": "Try again",
+    "restored": "You're back online.",
+    "continue": "Continue to today",
+    "pill": "Offline",
+    "pillHint": "No connection. Your work is saved on this device."
+  },
+  "session": {
+    "focus": "Focusing · {time}",
+    "break": "On a break · {time}",
+    "resume": "Back to the session"
+  },
+  "writeError": {
+    "title": "Couldn’t save {what}",
+    "body": "Your device refused the write. Nothing else was lost, so try again in a moment.",
+    "full": "This device is out of storage space. Free some up, then try again.",
+    "ops": {
+      "task": {
+        "add": "your new task",
+        "update": "your changes",
+        "delete": "that deletion",
+        "complete": "your progress",
+        "frog": "your frog"
+      },
+      "mood": {
+        "add": "your check-in"
+      },
+      "session": {
+        "start": "your focus session",
+        "end": "your focus session"
+      },
+      "reflection": {
+        "save": "your note"
+      }
+    }
+  },
+  "storage": {
+    "blocked": {
+      "title": "Another tab is holding your data",
+      "body": "FocusPond is open in another tab on an older version. Close that tab and reload this one. Nothing is lost."
+    },
+    "failed": {
+      "title": "FocusPond can’t reach its storage",
+      "body": "Your tasks live in this browser, and it is refusing access. That is often site data being blocked, or a private window. Anything you do now will not be kept."
+    }
+  },
+  "a11y": {
+    "home": "Go to the homepage",
+    "menu": "Toggle navigation menu"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "An unexpected error occurred. You can try again, or head back home.",
+    "appBody": "We hit a snag loading this part of your workspace. Try again, or go home.",
+    "retry": "Try again",
+    "home": "Go home"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist or has moved.",
+    "home": "Back to home"
+  }
+}

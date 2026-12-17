@@ -1,0 +1,113 @@
+{
+  "page": {
+    "today": "Today",
+    "week": "Upcoming",
+    "all": "All Tasks",
+    "backlog": "Backlog",
+    "completed": "Completed",
+    "progress": "{done} of {total} done"
+  },
+  "energy": {
+    "high": "Deep work",
+    "medium": "Steady",
+    "low": "Light"
+  },
+  "energyPanel": {
+    "heading": "Today's energy",
+    "noMood": "You haven't checked in yet today.",
+    "checkIn": "Check in →",
+    "noTasks": "Nothing planned for today yet.",
+    "fits": "{count} of {total} today {count, plural, =1 {task suits} other {tasks suit}} it"
+  },
+  "frog": {
+    "eyebrow": "Frog of the day",
+    "start": "Start focus",
+    "swap": "Pick another",
+    "blocks": "{count, plural, =1 {# focus block} other {# focus blocks}}",
+    "estimate": "~{minutes} min",
+    "energyMatch": "Matches your energy",
+    "energyMismatch": "Heavier than today's energy",
+    "empty": {
+      "title": "Pick your frog",
+      "body": "One task that would make today count, even if nothing else gets done. Choose it now and the rest gets quieter.",
+      "action": "Choose your frog"
+    },
+    "picker": {
+      "heading": "Which one would make today count?",
+      "ranked": "Ordered by what suits your energy today.",
+      "noMood": "Check in on /mood and these get ordered by how you feel.",
+      "empty": "Nothing planned for today yet.",
+      "current": "Current",
+      "close": "Close"
+    },
+    "suggestedEyebrow": "Suggested for today",
+    "eatenEyebrow": "Frog eaten",
+    "eatenBody": "That was the one that mattered. The rest of the day is yours.",
+    "accept": "Make this my frog",
+    "resume": "Resume · {time}"
+  },
+  "groups": {
+    "today": "Today",
+    "week": "Upcoming",
+    "backlog": "Backlog",
+    "completed": "Completed",
+    "other": "Everything else"
+  },
+  "list": {
+    "addTask": "Add task",
+    "toggleGroup": "Toggle {group}",
+    "completeTask": "Mark {title} as done",
+    "left": "{count} left",
+    "carriedFor": "Carried over {count, plural, =1 {since yesterday} other {for # days}}",
+    "doneToday": "{count, plural, =1 {Done today (1)} other {Done today (#)}}",
+    "cleared": "{count, plural, =1 {That's the one task done} other {All # done}}",
+    "empty": {
+      "title": "Still water",
+      "body": "Nothing here yet.",
+      "action": "Add your first task"
+    },
+    "emptyCompleted": {
+      "title": "Nothing finished yet",
+      "body": "Tasks you check off will collect here."
+    },
+    "carriedYesterday": "Yesterday",
+    "pasteList": "Paste a list"
+  },
+  "add": {
+    "placeholder": "What needs doing?",
+    "energyLabel": "Energy this needs",
+    "minutes": "Rough estimate",
+    "save": "Add",
+    "cancel": "Cancel",
+    "update": "Save",
+    "notesPlaceholder": "Add a note (optional)"
+  },
+  "row": {
+    "actions": "Actions for {title}",
+    "edit": "Edit",
+    "moveTo": "Move to",
+    "current": "Current",
+    "delete": "Delete",
+    "focusOn": "Start focus on {title}",
+    "makeFrog": "Make this the frog",
+    "confirmDelete": {
+      "title": "Delete “{title}”?",
+      "body": "This cannot be undone. The task and its note are removed, any focus sessions you finished on it stay on your record.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    }
+  },
+  "paste": {
+    "heading": "Paste a list",
+    "hint": "One task per line. Bullets, numbers and checkboxes are stripped.",
+    "placeholder": "Finish the Q4 deck\nCall the supplier\n- [ ] Review the PR",
+    "action": "{count, plural, =0 {Add tasks} =1 {Add 1 task} other {Add # tasks}}",
+    "cancel": "Cancel",
+    "empty": "Paste or type to see what will be added.",
+    "preview": "{count, plural, =0 {Nothing to add yet} =1 {1 task ready} other {# tasks ready}}",
+    "limit": "The first {count} only. Paste the rest after."
+  },
+  "quickAdd": {
+    "added": "Added “{title}” to today."
+  }
+}

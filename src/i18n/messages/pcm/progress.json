@@ -1,0 +1,46 @@
+{
+  "title": "Progress",
+  "streak": {
+    "label": "Day streak",
+    "count": "{count, plural, =0 {Streak never start} =1 {# day} other {# days}}",
+    "counted": "Today don count.",
+    "open": "Today still dey open. One session or your Frog go keep am going.",
+    "none": "Finish one focus session, or chop your Frog, and dis go start."
+  },
+  "frogs": {
+    "label": "Frogs wey you don chop",
+    "week": "Last 7 days",
+    "allTime": "{count} altogether"
+  },
+  "blocks": {
+    "label": "Focus blocks today",
+    "none": "Nothing yet today."
+  },
+  "reflection": {
+    "heading": "Wetin go well today?",
+    "hint": "One line don do. E dey save when you click comot.",
+    "placeholder": "Something wey go well, or something wey you notice…",
+    "saved": "E don save"
+  },
+  "data": {
+    "heading": "Your data",
+    "body": "FocusPond dey keep everything inside dis browser, nowhere else. Download copy make e safe, make you fit move am go another computer, or before you clear your browsing data.",
+    "export": "Download my data",
+    "import": "Bring am back from file",
+    "exported": "{count, plural, =1 {# item don save} other {# items don save}} go your downloads.",
+    "exportFailed": "E no save. Try again small time.",
+    "imported": "{count, plural, =1 {# item don come back} other {# items don come back}}.",
+    "importFailed": "E no come back. Nothing change.",
+    "rejected": {
+      "unreadable": "Dat file no readable. Pick di .json file wey FocusPond save.",
+      "foreign": "Dat one no be FocusPond backup.",
+      "newer": "Dat backup come from FocusPond version wey new pass dis one."
+    },
+    "confirm": {
+      "title": "You wan replace everything for dis device?",
+      "body": "Your tasks, check-ins, sessions and notes wey dey now go comot, and di {count} inside dis file go take dia place. You no fit undo am, so download copy first if you want one.",
+      "confirm": "Replace",
+      "cancel": "Cancel"
+    }
+  }
+}

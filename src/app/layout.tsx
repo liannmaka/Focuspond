@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Toaster } from "sonner";
-import { MoodSyncListener } from "@/components/providers/MoodSyncListener";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
+import { ThemeProvider } from "@/features/theme/components/ThemeProvider";
+import { ThemedToaster } from "@/features/theme/components/ThemedToaster";
+import WriteFailureToaster from "@/components/system/WriteFailureToaster";
 import "@/styles/globals.css";
 
 const manrope = localFont({
@@ -87,28 +90,61 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.ico",
+    // iOS ignores the manifest icons for Add to Home Screen and falls back to
+    // a screenshot of the page unless this is here.
+    apple: "/icons/icon-192x192.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "FocusPond",
+    statusBarStyle: "default",
   },
 };
 
+// Matches --surface in src/styles/globals.css for each theme, so the browser
+// chrome blends into the page instead of announcing the accent colour.
 export const viewport: Viewport = {
-  themeColor: "#ff9472",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fdf9f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1211" },
+  ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Locale is resolved server-side from the cookie (see src/i18n/request.ts), so
+  // the first paint already renders in the reader's chosen language — no flash.
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="en">
-      <body className={`${manrope.variable} ${sora.variable} antialiased`}>
-        {children}
-        <MoodSyncListener />
-        <Toaster
-          position="top-center"
-          closeButton
-          richColors
-        />
+    // suppressHydrationWarning is required on <html>: next-themes stamps the
+    // theme class here before React hydrates, so server and client markup
+    // legitimately differ on first paint.
+    <html
+      lang={locale}
+      suppressHydrationWarning
+    >
+      {/* Separately suppressed from <html>: the flag only covers the element it
+          sits on, and browser extensions routinely inject attributes here. */}
+      <body
+        className={`${manrope.variable} ${sora.variable} antialiased`}
+        suppressHydrationWarning
+      >
+        <ThemeProvider>
+          <NextIntlClientProvider
+            locale={locale}
+            messages={messages}
+          >
+            {children}
+            <ThemedToaster />
+            {/* Reports a write that storage refused — see lib/db/writeGuard. */}
+            <WriteFailureToaster />
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

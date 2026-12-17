@@ -1,0 +1,29 @@
+{
+  "tabs": {
+    "all": "All",
+    "today": "Today",
+    "week": "Upcoming",
+    "backlog": "Backlog",
+    "completed": "Done"
+  },
+  "rail": {
+    "tasks": "Tasks",
+    "progress": "Progress",
+    "mood": "Mood check-in",
+    "focus": "Free focus",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "bottom": {
+    "tasks": "Tasks",
+    "focus": "Focus",
+    "progress": "Progress",
+    "mood": "Mood"
+  },
+  "filters": {
+    "heading": "Filter tasks"
+  },
+  "panel": {
+    "heading": "Dashboard"
+  }
+}

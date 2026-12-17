@@ -6,10 +6,14 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Badge } from "@/components/ui";
 import { whoitsfor } from "@/data/landing-page/whoitsfor";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 const WhoitsFor = () => {
+  const t = useTranslations("marketing.whoItsFor");
   const [selected, setSelected] = useState<string>(whoitsfor[0].id);
   const person = whoitsfor.find((x) => x.id === selected)!;
+  const headline = t(`items.${person.id}.headline`);
+  const bullets = t.raw(`items.${person.id}.bullets`) as string[];
 
   const [isLoading, setIsLoading] = useState(true);
   const [isError, setIsError] = useState(false);
@@ -18,13 +22,12 @@ const WhoitsFor = () => {
     <section className="pt-8 pb-20">
       <div className="content-center">
         <div className="text-center mb-14">
-          <Badge title="Who it's for" />
+          <Badge title={t("badge")} />
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold font-sora leading-tight">
-            Your flow, your way
+            {t("title")}
           </h2>
           <p className="mt-4 max-w-md mx-auto text-base font-manrope sm:text-lg">
-            Different paths, same goal: calm, meaningful progress without the
-            burnout.
+            {t("subtitle")}
           </p>
         </div>
 
@@ -40,24 +43,22 @@ const WhoitsFor = () => {
                     onClick={() => setSelected(persona.id)}
                     aria-pressed={active}
                     className={clsx(
-                      "px-3 py-1.5 font-sora rounded-full text-xs font-medium transition-all duration-200 focus:outline-none cursor-pointer",
+                      "px-3 py-1.5 font-sora rounded-full text-xs font-medium transition-all duration-200 cursor-pointer",
                       active
-                        ? "bg-accent-button ring-2 ring-accent-button/40 text-white shadow-sm"
-                        : "bg-white/80 border border-white/80 hover:shadow-sm"
+                        ? "bg-accent ring-2 ring-accent/40 text-accent-ink shadow-e1"
+                        : "bg-surface-raised border border-line text-ink-muted hover:text-ink hover:shadow-e1"
                     )}
                   >
-                    {persona.label}
+                    {t(`items.${persona.id}.label`)}
                   </button>
                 );
               })}
             </div>
 
-            <h3 className="text-xl font-semibold mb-4 font-sora">
-              {person.headline}
-            </h3>
+            <h3 className="text-xl font-semibold mb-4 font-sora">{headline}</h3>
 
             <ul className="space-y-3 mb-6">
-              {person.bullets.map((b, i) => (
+              {bullets.map((b, i) => (
                 <motion.li
                   key={i}
                   initial={{ opacity: 0, y: 6 }}
@@ -73,7 +74,7 @@ const WhoitsFor = () => {
 
           {/* RIGHT: crossfade */}
           <div className="flex items-center justify-center">
-            <div className="w-full max-w-md h-64 bg-white/80 backdrop-blur-lg rounded-2xl shadow-lg flex items-center justify-center overflow-hidden relative">
+            <div className="w-full max-w-md h-64 bg-surface-raised border border-line rounded-2xl shadow-e2 flex items-center justify-center overflow-hidden relative">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={person.id}
@@ -86,7 +87,7 @@ const WhoitsFor = () => {
                   {person.image && !isError ? (
                     <Image
                       src={person.image}
-                      alt={person.headline}
+                      alt={headline}
                       fill
                       className={`object-contain p-6 transition-opacity duration-500 ${
                         isLoading ? "opacity-0" : "opacity-100"
@@ -104,11 +105,11 @@ const WhoitsFor = () => {
                       exit={{ opacity: 0 }}
                       className="flex flex-col items-center justify-center space-y-2"
                     >
-                      <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center">
-                        <span className="text-gray-700 text-sm">👤</span>
+                      <div className="w-16 h-16 bg-surface-sunken rounded-full flex items-center justify-center">
+                        <span className="text-ink-muted text-sm">👤</span>
                       </div>
-                      <p className="text-sm text-gray-700 font-manrope">
-                        {isError ? "Image unavailable" : "Loading your flow…"}
+                      <p className="text-sm text-ink-muted font-manrope">
+                        {isError ? t("imageUnavailable") : t("loading")}
                       </p>
                     </motion.div>
                   )}

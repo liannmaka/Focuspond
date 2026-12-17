@@ -1,0 +1,29 @@
+{
+  "tabs": {
+    "all": "All",
+    "today": "Today",
+    "week": "Dey Come",
+    "backlog": "Backlog",
+    "completed": "Don Do"
+  },
+  "rail": {
+    "tasks": "Tasks",
+    "progress": "Progress",
+    "mood": "Check how you dey",
+    "focus": "Free focus",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "bottom": {
+    "tasks": "Tasks",
+    "focus": "Focus",
+    "progress": "Progress",
+    "mood": "Mood"
+  },
+  "filters": {
+    "heading": "Pick wetin you wan see"
+  },
+  "panel": {
+    "heading": "Dashboard"
+  }
+}

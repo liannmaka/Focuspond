@@ -1,0 +1,268 @@
+{
+  "nav": {
+    "benefits": "Why FocusPond?",
+    "features": "Wetin E Get",
+    "how-it-works": "How E Dey Work",
+    "faqs": "Questions"
+  },
+  "footer": {
+    "contact": "Talk To Us",
+    "waitlist": "Account & backup",
+    "getStarted": "Make we start",
+    "copyright": "© {year} Focuspond - All rights reserved."
+  },
+  "hero": {
+    "title": "One task a day, wey match the energy you get.",
+    "subtitle": "Tell us how you dey feel, and FocusPond go pick the one task wey worth am today. Do am for quiet 25-minute blocks, rest for between, and finish the day knowing wetin you do."
+  },
+  "benefits": {
+    "sectionTitle": "A calmer way to focus, work and grow, wey no go tire you.",
+    "items": {
+      "focus-first": {
+        "badge": "Frog First",
+        "title": "Plan your day with sense",
+        "paragraph": "Start your day by picking your Frog, the one task wey really matter. No clutter, no wahala. Just calm, focus energy."
+      },
+      "pomodoro-rhythm": {
+        "badge": "Soft Pomodoro Rhythm",
+        "title": "Work for small sprints, rest well",
+        "paragraph": "Find the rhythm wey suit you. Focus well, take better breaks, and keep your energy steady till the day end."
+      },
+      "mood-aware": {
+        "badge": "Mood Dey Matter",
+        "title": "Stay connected to how you dey feel",
+        "paragraph": "Your energy dey shape your focus. Check in with how you dey feel, and the day task go match am, even for hard days."
+      },
+      "progress-tracking": {
+        "badge": "Soft Progress Tracking",
+        "title": "Look back, write am down, grow your focus",
+        "paragraph": "End your day calm, write the wins and wetin you notice. See your streak and the Frogs wey you don chop, because every small step dey count."
+      }
+    }
+  },
+  "features": {
+    "badge": "Wetin E Get",
+    "title": "Wetin dey hold that one task",
+    "subtitle": "Everything here dey to protect one decision: wetin deserve your attention today, based on how today really feel.",
+    "items": {
+      "daily-planner": {
+        "title": "Day Planner",
+        "description": "Plan your day with calm and clarity; task wey you no finish go roll over by itself."
+      },
+      "focus-timer": {
+        "title": "Focus Timer",
+        "description": "Stay focus with Pomodoro sessions and better breaks wey go recharge you."
+      },
+      "quick-notes": {
+        "title": "Quick Notes",
+        "description": "Catch your thoughts sharp-sharp, clear your head without losing flow."
+      },
+      "vibe-switcher": {
+        "title": "Vibe Switcher",
+        "description": "Switch between calm English and relaxed Naijá. Same app, different voice, work how you dey feel."
+      },
+      "mood-checkin": {
+        "title": "Mood Check-In",
+        "description": "Check your mood, talk how you dey feel for seconds."
+      },
+      "frog-selection": {
+        "title": "Frog Selection",
+        "description": "Pick your day “Frog”, the one task wey dey move you forward."
+      },
+      "mindful-breaks": {
+        "title": "Better Breaks",
+        "description": "Rest with sense; stretch, breathe, or drink water for break time."
+      },
+      "reflection": {
+        "title": "Reflection For End Of Day",
+        "description": "Look back for your wins and wetin you learn, end your day with your mind settle."
+      }
+    }
+  },
+  "howItWorks": {
+    "badge": "How E Dey Work",
+    "title": "Pass through your day without stress.",
+    "subtitle": "Find your rhythm, plan with clear head, focus with calm, and end your day with sense.",
+    "items": {
+      "check-mood": {
+        "title": "1.  Check How You Dey",
+        "description": "Start your day with quick mood check-in make you sabi your energy."
+      },
+      "plan-day": {
+        "title": "2.  Plan Your Day",
+        "description": "Pick your Frog, the task wey matter pass, and set your focus for the day."
+      },
+      "start-sprint": {
+        "title": "3.  Start One Sprint",
+        "description": "Work for calm, focus sprints with soft breaks wey go refresh your head."
+      },
+      "reflect": {
+        "title": "4.  Look Back & Grow",
+        "description": "End your day with calm reflection. Celebrate your wins and reset for tomorrow morning."
+      }
+    }
+  },
+  "whoItsFor": {
+    "badge": "Who e be for",
+    "title": "Your flow, your own way",
+    "subtitle": "Different roads, same goal: calm, meaningful progress without burnout.",
+    "loading": "Your flow dey load…",
+    "imageUnavailable": "Image no dey available",
+    "items": {
+      "student": {
+        "label": "Students & Learners",
+        "headline": "Learn with full focus",
+        "bullets": [
+          "Start every session with the Frog method make you face wetin matter pass.",
+          "Read or practise for 25-minute sprints, short bursts wey dey build consistency.",
+          "Sabi your energy make you learn better, no be just longer."
+        ]
+      },
+      "professional": {
+        "label": "Professional",
+        "headline": "Work with clear head",
+        "bullets": [
+          "Avoid distraction with focus sprints and soft breaks.",
+          "Catch your ideas sharp-sharp with Quick Notes before dem waka.",
+          "End your day with calm reflection and clear next step."
+        ]
+      },
+      "creator": {
+        "label": "Creator",
+        "headline": "Create as e dey flow",
+        "bullets": [
+          "For days wey your energy low, make FocusPond bring the light work.",
+          "Build steady progress with streaks and better tracking.",
+          "Keep the big tasks for when your energy high pass."
+        ]
+      },
+      "well": {
+        "label": "Person wey want balance",
+        "headline": "Live life wey balance",
+        "bullets": [
+          "Match Focuspond tone to your mood with the Vibe Switcher.",
+          "Start with one Frog make your mind settle and you no go dey overwhelmed.",
+          "Take better breaks make your focus and calm come back."
+        ]
+      }
+    }
+  },
+  "testimonials": {
+    "badge": "Voices From Di Pond",
+    "title": "Wetin our early users dey talk",
+    "subtitle": "FocusPond dey give people space to think, plan, and stay on track.",
+    "items": {
+      "rita": {
+        "name": "Rita O.",
+        "role": "Student",
+        "quote": "Focuspond help me finally stop to dey postpone my final year project. The vibe switcher? E sweet die, people never sabi am."
+      },
+      "james": {
+        "name": "James S.",
+        "role": "Software Engineer",
+        "quote": "I don try plenty productivity tools, but na this one dey make me wan work. E calm and e get sense."
+      },
+      "chiamaka": {
+        "name": "Chiamaka O.",
+        "role": "Product Designer",
+        "quote": "Starting with my Frog of the Day change everything. Now I no dey overthink again, I just dey start."
+      },
+      "isabel": {
+        "name": "Isabel U.",
+        "role": "Researcher",
+        "quote": "Offline support mean say I fit carry am anywhere. E don help me stay consistent even when I dey travel."
+      }
+    }
+  },
+  "faqs": {
+    "badge": "Questions",
+    "title": "Questions wey people dey ask",
+    "subtitle": "Everything wey you need sabi before you start FocusPond.",
+    "stillHaveQuestions": "You still get question?",
+    "contactUs": "Talk To Us",
+    "items": {
+      "what-is": {
+        "question": "Wetin be FocusPond?",
+        "answer": "FocusPond na your quiet corner for internet where you fit plan, focus, and no feel overwhelmed. Na calm productivity space with tools like Pomodoro timer, daily tasks, Frog of the Day, and soft mood check-ins, all of dem to help you work with ease, no be with pressure."
+      },
+      "is-free": {
+        "question": "FocusPond free?",
+        "answer": "Yes, FocusPond free completely while we still dey early. The important things go always dey for you, even when premium features come later."
+      },
+      "offline": {
+        "question": "E dey work offline?",
+        "answer": "Yes, you fit use FocusPond even when internet no dey. Your data dey keep for your device, and you fit download copy of am any time for the Progress page."
+      },
+      "frog-of-day": {
+        "question": "Wetin be the 'Frog of the Day'?",
+        "answer": "Your Frog of the Day na the task wey matter pass, the one you choose to face first. No be about urgent matter, na about doing the one thing wey go make your day feel productive and calm."
+      },
+      "identify-frog": {
+        "question": "How I go sabi my 'Frog task'?",
+        "answer": "Frog task na the one wey you dey push aside, usually because e big or e important. E suppose take around 1 to 4 hours. If e too much, break am into small steps and start with the first one."
+      },
+      "no-account": {
+        "question": "I fit use FocusPond without account?",
+        "answer": "Yes. You fit start to use FocusPond now now without signing up, and everything wey you do dey save for your device. If you create account later, e go let you back up your progress."
+      },
+      "vibe-switcher": {
+        "question": "Wetin be the vibe switcher?",
+        "answer": "E dey let you choose how the app go talk to you and for which language: calm and formal for English, or relaxed for Naijá (Pidgin). Pick the vibe wey match your mood for the day."
+      }
+    }
+  },
+  "cta": {
+    "title": "Start your day with clear head",
+    "subtitle": "No account needed. E dey work offline. Zero pressure."
+  },
+  "waitlist": {
+    "badge": "Stay for the loop",
+    "heading": "Focus well. Rest well.",
+    "body": "FocusPond free to use right now, and e dey keep your work for this device. Drop your email and we go tell you once account and backup land, so e fit follow you between them.",
+    "form": {
+      "placeholder": "Your email",
+      "submit": "Tell me",
+      "submitting": "Dey save…",
+      "invalid": "Abeg enter correct email address",
+      "success": "Thank you. We go let you know.",
+      "failure": "E no send. Try am again small time."
+    },
+    "items": {
+      "focused-sessions": "Focus sessions",
+      "mindful-breaks": "Better breaks",
+      "clarity": "Clear head for work"
+    }
+  },
+  "contact": {
+    "title": "Talk To Us",
+    "intro": "We go like hear from you. Whether na question, feedback, or you just wan say hi, our pond dey always open.",
+    "directHeading": "You prefer to reach us direct?",
+    "twitter": "Twitter",
+    "linkedin": "LinkedIn",
+    "formHeading": "Make we yarn",
+    "fields": {
+      "name": "Name*",
+      "namePlaceholder": "Your name",
+      "email": "Email*",
+      "emailPlaceholder": "Your email",
+      "message": "Message*",
+      "messagePlaceholder": "Write your message here...",
+      "messageHint": "Message must reach 10 characters"
+    },
+    "submit": "Send di message",
+    "submitting": "E dey send",
+    "submitLabel": "Send di contact form",
+    "validation": {
+      "nameRequired": "Abeg enter your name",
+      "nameTooLong": "Dis name long too much",
+      "emailInvalid": "Abeg enter email wey correct",
+      "messageRequired": "Abeg write something",
+      "messageTooShort": "Message must reach 10 characters",
+      "messageTooLong": "Message no suppose pass 1000 characters"
+    },
+    "toast": {
+      "sent": "Message don send!",
+      "failed": "Message no send. Abeg try again."
+    }
+  }
+}

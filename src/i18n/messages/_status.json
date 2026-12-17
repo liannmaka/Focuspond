@@ -1,0 +1,67 @@
+{
+  "_comment": "Review status of each locale. English (en) is the source of truth. Any key missing from a locale falls back to English automatically (see src/i18n/request.ts). Update `reviewed` to true once a fluent speaker has checked a namespace. Igbo, Yoruba, Hausa and French were removed in the MVP: unverifiable translations are a liability, not a feature. See src/i18n/config.ts.",
+  "_coverage": "`coverage: full` means every key in the English namespace has a value here, NOT that every value differs from English. 125 of 426 Pidgin strings are byte-identical to English on purpose: proper nouns (Rita O., FocusPond), product nouns (Focus Timer, Vibe Switcher, Backlog), and words Naija shares with English (morning, night, Okay, Tired, Cancel, Delete). Two limits on this number: measure it by value, not key presence (a script that only checked keys reported this catalog as finished when 193 strings were missing), and remember it only counts strings somebody extracted (the contact page, the 404 and the error boundaries were hardcoded English for months while every count here read 100%).",
+  "locales": {
+    "_note": "Pidgin is reviewable by the maintainer, which is the point of keeping it: the translation debt is zero rather than parked on someone else.",
+    "en": {
+      "source": true,
+      "common": {
+        "reviewed": true
+      },
+      "nav": {
+        "reviewed": true
+      },
+      "mood": {
+        "reviewed": true
+      },
+      "marketing": {
+        "reviewed": true
+      },
+      "tasks": {
+        "reviewed": true
+      },
+      "focus": {
+        "reviewed": true
+      },
+      "progress": {
+        "reviewed": true
+      }
+    },
+    "pcm": {
+      "common": {
+        "reviewed": false,
+        "coverage": "full",
+        "note": "offline, session, writeError, storage, a11y, error, notFound and app.loading were drafted by Claude in 2026-12."
+      },
+      "nav": {
+        "reviewed": false,
+        "coverage": "full",
+        "note": "panel.heading added 2026-12."
+      },
+      "mood": {
+        "reviewed": false,
+        "coverage": "full"
+      },
+      "marketing": {
+        "reviewed": false,
+        "coverage": "full",
+        "note": "Hero, features intro, the waitlist page and the whole contact section were drafted by Claude in 2026-12 and have NOT been checked by a speaker. Everything else in this namespace predates that."
+      },
+      "tasks": {
+        "reviewed": false,
+        "coverage": "full",
+        "note": "Drafted by Claude in 2026-12. 81 strings, none checked by a speaker."
+      },
+      "focus": {
+        "reviewed": false,
+        "coverage": "full",
+        "note": "Drafted by Claude in 2026-12. The twelve break prompts are the longest prose in the app and the most likely to read stiff."
+      },
+      "progress": {
+        "reviewed": false,
+        "coverage": "full",
+        "note": "Drafted by Claude in 2026-12."
+      }
+    }
+  }
+}

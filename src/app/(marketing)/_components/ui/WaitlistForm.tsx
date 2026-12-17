@@ -4,43 +4,58 @@ import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useTranslations } from "next-intl";
+import { FieldError } from "@/components/ui";
 
-const WaitForm = z.object({
-  email: z.email({ message: "Please enter a valid email address" }),
-  honeypot: z.string().optional(),
-});
+/**
+ * Built with the translated message rather than a literal, so the one piece
+ * of copy a reader is most likely to see — the error on their own typo —
+ * is not the only English left on a localised page.
+ */
+const waitFormSchema = (invalid: string) =>
+  z.object({
+    email: z.email({ message: invalid }),
+    honeypot: z.string().optional(),
+  });
 
-type FormValues = z.infer<typeof WaitForm>;
+type FormValues = z.infer<ReturnType<typeof waitFormSchema>>;
 
 type SubmitButtonProps = {
   isSubmitting: boolean;
   isValid: boolean;
+  label: string;
 };
 
-const SubmitButton = ({ isSubmitting, isValid }: SubmitButtonProps) => {
+const SubmitButton = ({ isSubmitting, isValid, label }: SubmitButtonProps) => {
   return (
     <button
       type="submit"
-      aria-label="Submit waitlist"
+      // No aria-label: the visible label is already the accessible name, and
+      // overriding it with "Submit waitlist" broke voice control — a spoken
+      // command matches what is on screen, not what was announced. This one
+      // was real; the four the roadmap flagged were passed to `<Button>`,
+      // which drops them (see its `ariaLabel` note).
       disabled={isSubmitting || !isValid}
-      className="font-sora cursor-pointer bg-accent-button px-4 py-2.5 rounded-full m-2 text-white relative overflow-hidden font-medium group ring-4 ring-base-background shadow disabled:bg-accent-button/70 disabled:cursor-not-allowed min-w-28"
+      // shrink-0 and whitespace-nowrap together: the input beside this is
+      // flex-1, which squeezed the button until its label wrapped onto two
+      // lines and made the whole pill twice as tall.
+      className="group relative m-2 shrink-0 cursor-pointer overflow-hidden rounded-full bg-accent px-4 py-2.5 font-sora font-medium whitespace-nowrap text-accent-ink ring-4 ring-surface shadow-e1 hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
     >
-      <span className="relative z-10">
-        {isSubmitting ? "Joining…" : "Join waitlist"}
-      </span>
+      <span className="relative z-10">{label}</span>
       <span className="absolute inset-0 animate-shimmer bg-linear-to-r from-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
     </button>
   );
 };
 
 const WaitlistForm = () => {
+  const t = useTranslations("marketing.waitlist.form");
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting, isValid },
   } = useForm<FormValues>({
-    resolver: zodResolver(WaitForm),
+    resolver: zodResolver(waitFormSchema(t("invalid"))),
     defaultValues: { email: "", honeypot: "" },
   });
 
@@ -55,16 +70,15 @@ const WaitlistForm = () => {
       const json = await res.json().catch(() => ({}));
 
       if (!res.ok || !json.ok) {
-        throw new Error(json?.message || "Failed to submit");
+        throw new Error(json?.message || t("failure"));
       }
 
       reset();
-      toast.success(json.message || "Thanks, you are on the waitlist.");
+      toast.success(json.message || t("success"));
     } catch (err: unknown) {
       console.error("Waitlist submit error:", err);
 
-      const message =
-        err instanceof Error ? err.message : "Submission failed. Try again.";
+      const message = err instanceof Error ? err.message : t("failure");
 
       toast.error(message);
     }
@@ -76,24 +90,27 @@ const WaitlistForm = () => {
       className="max-w-xs mx-auto"
     >
       <div className="block mb-2">
-        <div className="text-xs flex w-full rounded-full overflow-hidden border border-light-background/40 bg-white/80 font-manrope">
+        <div className="text-xs flex w-full rounded-full overflow-hidden border border-line bg-surface-raised font-manrope focus-within:border-accent">
           <input
             {...register("email")}
             type="email"
             name="email"
-            placeholder="Your email"
+            placeholder={t("placeholder")}
             required
-            className="flex-1 px-4 py-3 bg-transparent text-gray-700 focus:outline-none placeholder:text-xs"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? "waitlist-email-error" : undefined}
+            className="flex-1 px-4 py-3 bg-transparent text-ink placeholder:text-ink-subtle focus:outline-none placeholder:text-xs"
           />
           <SubmitButton
             isSubmitting={isSubmitting}
             isValid={isValid}
+            label={isSubmitting ? t("submitting") : t("submit")}
           />
         </div>
         {errors.email && (
-          <p className="text-red-600 text-[10px] mt-1">
+          <FieldError id="waitlist-email-error">
             {errors.email.message}
-          </p>
+          </FieldError>
         )}
       </div>
 
